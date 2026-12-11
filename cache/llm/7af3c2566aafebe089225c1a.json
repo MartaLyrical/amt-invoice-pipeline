@@ -1,0 +1,22 @@
+{
+  "assignments": [
+    {
+      "line_index": 0,
+      "item_no": "O00063",
+      "alternative_item_no": "O00999",
+      "fits": true,
+      "confidence": "HIGH",
+      "rationale": "Line describes issuance and obtaining of the CNCA (Conselho Nacional de Carregadores) certificate, matching item O00063 'Obtenção CNCA' directly."
+    }
+  ],
+  "_meta": {
+    "label": "classify:TL-2026-098",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 0.85,
+    "usage": {
+      "input": 1881,
+      "output": 151
+    }
+  }
+}

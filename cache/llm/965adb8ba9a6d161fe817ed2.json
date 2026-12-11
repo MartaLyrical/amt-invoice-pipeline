@@ -1,0 +1,67 @@
+{
+  "document_type": "customs_assessment",
+  "supplier_name": "AGT - Administração Geral Tributária",
+  "supplier_invoice_no": "21/08/2026 L 58265",
+  "document_date": "2026-08-21",
+  "bill_to": {
+    "name": "SONAMER PERFURACOES, LDA",
+    "address_block": "5401086024\nSONAMER PERFURACOES, LDA\nCONDOMINIO BELAS BUSINESS PARK, TORRE CUANZA",
+    "nif": "5401086024",
+    "explicit_bill_to": false,
+    "label_found": null
+  },
+  "currency": null,
+  "lines": [
+    {
+      "description": "Imposto Sobre a Importação (02K)",
+      "quantity": null,
+      "unit_price": null,
+      "vat_rate_percent": null,
+      "amount": 426.322
+    },
+    {
+      "description": "Taxa de Serviços Aduaneiros (05M)",
+      "quantity": null,
+      "unit_price": null,
+      "vat_rate_percent": null,
+      "amount": 8.527
+    },
+    {
+      "description": "Taxa Estatistica (03M)",
+      "quantity": null,
+      "unit_price": null,
+      "vat_rate_percent": null,
+      "amount": 8.527
+    },
+    {
+      "description": "IVA na Importação (02I)",
+      "quantity": null,
+      "unit_price": null,
+      "vat_rate_percent": null,
+      "amount": 0
+    }
+  ],
+  "subtotal": null,
+  "tax_total": 443.376,
+  "total": 443.376,
+  "references": [
+    "Customs reference: 21/08/2026 R 36329",
+    "Declarant reference: 2026 CDOA03021P04ZW",
+    "Assessment reference: 21/08/2026 L 58265",
+    "RUP: 60003 26010 27741 27492",
+    "Model: IM 4",
+    "Customs office: 3DLAE - Del Ad do Aeroporto Int Luanda Enco",
+    "Declarant code: 03021 (NUNO MARTINS DOS SANTOS, Bairro A Resistencia Casa N°37 Zona A)"
+  ],
+  "extraction_notes": "Scanned AGT Assessment Notice (customs import assessment), single page, printed 21/08/2026 16:15. Document has no explicit Bill To/Cliente/Customer section; the consignee is labelled 'Consignee' and is recorded in bill_to with explicit_bill_to=false. Consignee block reads '5401086024 / SONAMER PERFURACOES, LDA / CONDOMINIO BELAS BUSINESS PARK, TORRE CUANZA'; the first line is the consignee tax number, recorded as nif. Declarant NUNO MARTINS DOS SANTOS is a named individual with a personal address (personal data present). Payment deadline (Prazo limite para pagamento): 04/09/2026. Packages: 2. Currency not printed; amounts are assumed to be AOA but this is not stated on the document. Tax values are printed without thousands separators issue: 426.322 and 8.527 are read as 426322 and 8527 would be an alternative reading, but given the total 443.376 = 426.322 + 8.527 + 8.527 + 0, the values are read as 426.322 (426,322) etc. with decimal-style period as printed; the total is consistent with the period-as-thousands-separator reading (426322 + 8527 + 8527 = 443376). Recorded as 443.376 in JSON form per the printed figures; accountant should confirm the number format. IVA na Importação (02I) shows 0. No subtotal printed. Scan has an empty Office stamp and Signature area (unsigned/unstamped on the copy).",
+  "_meta": {
+    "label": "extract:INV-012_AGT.pdf",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 5.47,
+    "usage": {
+      "input": 3675,
+      "output": 1370
+    }
+  }
+}

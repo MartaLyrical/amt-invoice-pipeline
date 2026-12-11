@@ -1,0 +1,38 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Garage Auto Luanda Lda",
+  "supplier_invoice_no": "FA-2026/304",
+  "document_date": "2026-10-21",
+  "bill_to": {
+    "name": "Saipem Angola",
+    "address_block": "Saipem Angola\nRua Marechal Brós Tito, Luanda\nNIF: 5410088776",
+    "nif": "5410088776",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Reparação de alternador e troca de óleo de viatura ligeira (Matrícula LD-44-91-GX)",
+      "quantity": 1,
+      "unit_price": 180000.0,
+      "vat_rate_percent": 0,
+      "amount": 180000.0
+    }
+  ],
+  "subtotal": 180000.0,
+  "tax_total": 0.0,
+  "total": 180000.0,
+  "references": [],
+  "extraction_notes": "Digital PDF (not scanned). The line description wraps across two lines in the source with a break inside the word \"ligeira\" (printed as \"viatura l / igeira\"); joined here as \"ligeira\". Supplier address block shows \"Estrada de Catete Km 8, Luanda\" with NIF 5417894321; no supplier name line beyond the header, so the header name is used. Notes: \"Garantia de 3 meses sobre peças substituídas.\" (3-month warranty on replaced parts). VAT 0% with tax total 0.00 AOA as printed. Vehicle registration LD-44-91-GX appears in the description. No Qty/VAT header issues; quantity 1 and unit price taken from the Qty and Unit Price columns.",
+  "_meta": {
+    "label": "extract:INV-008_GarageAuto.pdf",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 3.02,
+    "usage": {
+      "input": 3505,
+      "output": 757
+    }
+  }
+}

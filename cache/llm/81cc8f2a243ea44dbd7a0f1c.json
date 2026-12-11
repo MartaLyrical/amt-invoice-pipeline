@@ -1,0 +1,22 @@
+{
+  "assignments": [
+    {
+      "line_index": 0,
+      "item_no": "O00031",
+      "alternative_item_no": "O00016",
+      "fits": true,
+      "confidence": "HIGH",
+      "rationale": "Demurrage is the charge for a container kept beyond free time at the port terminal, which matches 'Sobrestadia Contentor' (container demurrage), not detention."
+    }
+  ],
+  "_meta": {
+    "label": "classify:AO-9948210",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 0.95,
+    "usage": {
+      "input": 1884,
+      "output": 142
+    }
+  }
+}

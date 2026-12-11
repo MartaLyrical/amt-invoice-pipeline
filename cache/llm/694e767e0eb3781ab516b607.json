@@ -1,0 +1,22 @@
+{
+  "assignments": [
+    {
+      "line_index": 0,
+      "item_no": "O00036",
+      "alternative_item_no": "O00007",
+      "fits": true,
+      "confidence": "MEDIUM",
+      "rationale": "Supplier is Sonils and the line is a generic Sonils logistics service at 14% VAT, matching the Sonils item; yard movement could alternatively be loading/unloading (O00007), but that is EXO and the line carries 14% VAT."
+    }
+  ],
+  "_meta": {
+    "label": "classify:SNL-2026-5502",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 1.09,
+    "usage": {
+      "input": 2732,
+      "output": 170
+    }
+  }
+}

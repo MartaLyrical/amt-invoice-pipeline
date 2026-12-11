@@ -1,0 +1,40 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "DHL Express Angola Limitada",
+  "supplier_invoice_no": "DHL-AO-77319",
+  "document_date": "2026-10-18",
+  "bill_to": {
+    "name": "Advanced Maritime Transports - Transitarios Limitada",
+    "address_block": "Advanced Maritime Transports - Transitarios Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289012",
+    "nif": "5417289012",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE:"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Envio urgente de documentos originais (BL) para Lisboa - AWB 994812034",
+      "quantity": 1,
+      "unit_price": 48000.0,
+      "vat_rate_percent": 0,
+      "amount": 48000.0
+    }
+  ],
+  "subtotal": 48000.0,
+  "tax_total": 0.0,
+  "total": 48000.0,
+  "references": [
+    "AWB 994812034"
+  ],
+  "extraction_notes": "Document is a digital PDF (not scanned). The description wraps across two lines (\"Lisb\" / \"oa\"); joined as \"Lisboa\" in the line description. The supplier block shows the NIF 5410045612 and the address \"Aeroporto Internacional 4 de Fevereiro, Luanda\" with no company name printed in the FROM block; supplier_name taken from the header. Bill-to section is explicitly labelled BILL TO / CLIENTE. Tax is 0% on the line, and the tax total is 0.00 AOA. Notes field reads \"Serviço Internacional Express.\"",
+  "_meta": {
+    "label": "extract:INV-005_DHL.pdf",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 3.13,
+    "usage": {
+      "input": 3516,
+      "output": 744
+    }
+  }
+}

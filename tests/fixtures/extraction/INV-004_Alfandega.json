@@ -1,0 +1,30 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Serviços de Escolta & Trânsito Aduaneiro Lda",
+  "supplier_invoice_no": "DU-440912/26",
+  "document_date": "2026-10-16",
+  "bill_to": {
+    "name": "Chevron Cabinda Gulf Oil Company",
+    "address_block": "Chevron Cabinda Gulf Oil Company\nMalongo Terminal, Cabinda, Angola\nNIF: 5410003321",
+    "nif": "5410003321",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Escolta aduaneira de carga em trânsito (Porto de Luanda -> Base Sonils)",
+      "quantity": 1,
+      "unit_price": 95000,
+      "vat_rate_percent": 0,
+      "amount": 95000
+    }
+  ],
+  "subtotal": 95000,
+  "tax_total": 0,
+  "total": 95000,
+  "references": [
+    "8832-CBG"
+  ],
+  "extraction_notes": "[hand-transcribed test fixture - not an LLM output] "
+}

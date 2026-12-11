@@ -1,0 +1,45 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Hotel Epic Sana Luanda",
+  "supplier_invoice_no": "HSL-90821",
+  "document_date": "2026-10-22",
+  "bill_to": {
+    "name": "Advanced Maritime Transports - Transitarios Limitada",
+    "address_block": "Advanced Maritime Transports - Transitarios Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289012",
+    "nif": "5417289012",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE:"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Alojamento 3 noites - Quarto Executivo (Engenheiro visitante)",
+      "quantity": 3,
+      "unit_price": 130000.0,
+      "vat_rate_percent": 7,
+      "amount": 390000.0
+    },
+    {
+      "description": "Serviço de restaurante / jantares",
+      "quantity": 1,
+      "unit_price": 65000.0,
+      "vat_rate_percent": 0,
+      "amount": 65000.0
+    }
+  ],
+  "subtotal": 455000.0,
+  "tax_total": 27300.0,
+  "total": 482300.0,
+  "references": [],
+  "extraction_notes": "Document is a digital PDF (not scanned). Supplier NIF 5410033445 printed under the FROM / FORNECEDOR block with address Rua da Missão, Luanda, Angola; supplier name is printed in the header. The first line description wraps over two lines and was joined as \"Alojamento 3 noites - Quarto Executivo (Engenheiro visitante)\" (the PDF shows \"Engenheiro v\" / \"isitante\" split across lines). Notes: \"Taxa hoteleira IVA 7% aplicada sobre alojamento.\" Tax total 27,300 equals 7% of 390,000 (the restaurant line is 0% VAT). Contains a guest-related description (visiting engineer), no other personal data printed. No AWB/BL or related invoice references appear.",
+  "_meta": {
+    "label": "extract:INV-009_HotelEpicSana.pdf",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 3.16,
+    "usage": {
+      "input": 3554,
+      "output": 863
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "DHL Express Angola Limitada",
+  "supplier_invoice_no": "DHL-AO-77319",
+  "document_date": "2026-10-18",
+  "bill_to": {
+    "name": "Advanced Maritime Transports - Transitarios Limitada",
+    "address_block": "Advanced Maritime Transports - Transitarios Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289012",
+    "nif": "5417289012",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Envio urgente de documentos originais (BL) para Lisboa - AWB 994812034",
+      "quantity": 1,
+      "unit_price": 48000,
+      "vat_rate_percent": 0,
+      "amount": 48000
+    }
+  ],
+  "subtotal": 48000,
+  "tax_total": 0,
+  "total": 48000,
+  "references": [
+    "AWB 994812034"
+  ],
+  "extraction_notes": "[hand-transcribed test fixture - not an LLM output] "
+}

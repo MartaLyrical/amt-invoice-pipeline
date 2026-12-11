@@ -1,0 +1,40 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "TAAG Linhas Aéreas de Angola E.P.",
+  "supplier_invoice_no": "INV-2026-001",
+  "document_date": "2026-10-12",
+  "bill_to": {
+    "name": "Advanced Maritime Transports - Transitarios Limitada",
+    "address_block": "BILL TO / CLIENTE:\nAdvanced Maritime Transports - Transitarios Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289012",
+    "nif": "5417289012",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Passagem aérea Luanda - Cabinda (Crew rotation - Ticket #098-4412901)",
+      "quantity": 1,
+      "unit_price": 320000.0,
+      "vat_rate_percent": 0,
+      "amount": 320000.0
+    }
+  ],
+  "subtotal": 320000.0,
+  "tax_total": 0.0,
+  "total": 320000.0,
+  "references": [
+    "Ticket #098-4412901"
+  ],
+  "extraction_notes": "Digital (non-scanned) PDF, single page. Supplier NIF 5410000123 is printed in the FROM block, with the supplier address 'Rua da Missão 123, Luanda, Angola'. The description wraps across two lines ('Tic' / 'ket'); it was joined as 'Ticket' in the references and description. Printed note: 'Isento de IVA nos termos do regime aplicável ao transporte aéreo.' (VAT-exempt under the regime applicable to air transport); VAT line is 0% and tax total 0.00 AOA. No payment terms or due date shown. Line description contains 'Crew rotation', which may be relevant for the accountant.",
+  "_meta": {
+    "label": "extract:INV-001_TAAG.pdf",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 4.46,
+    "usage": {
+      "input": 3538,
+      "output": 803
+    }
+  }
+}

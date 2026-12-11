@@ -1,0 +1,31 @@
+{
+  "document_type": "receipt",
+  "supplier_name": "TAAG Linhas Aéreas de Angola",
+  "supplier_invoice_no": "9807",
+  "document_date": "2026-08-21",
+  "bill_to": {
+    "name": "SONAMER PERFURACOES",
+    "address_block": "SONAMER PERFURACOES\nMASTER RIG VALARIS DS 9 CONTRACT A4\n013089 ESSO EXPLORATION ANGOLA BL\nLUANDA ANGOLA",
+    "nif": null,
+    "explicit_bill_to": false,
+    "label_found": "Received From"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "AWB 118-12739893 - O-RING PLATE PROPR, 2 pieces, flight DT 058 arrived 21-Aug-2026 - payment by cash against invoice 6788",
+      "quantity": null,
+      "unit_price": null,
+      "vat_rate_percent": null,
+      "amount": 22557.38
+    }
+  ],
+  "subtotal": null,
+  "tax_total": null,
+  "total": 22557.38,
+  "references": [
+    "AWB 118-12739893",
+    "Invoice 6788"
+  ],
+  "extraction_notes": "[hand-transcribed test fixture - not an LLM output] Scanned payment receipt with TAAG stamp; refers to invoice 6788."
+}

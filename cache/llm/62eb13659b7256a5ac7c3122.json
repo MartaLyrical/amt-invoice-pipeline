@@ -1,0 +1,30 @@
+{
+  "assignments": [
+    {
+      "line_index": 0,
+      "item_no": "O00020",
+      "alternative_item_no": null,
+      "fits": true,
+      "confidence": "HIGH",
+      "rationale": "Three nights' accommodation billed by a hotel with VAT 7% matches the 'Factura de Hotel' (Hotel bill) item."
+    },
+    {
+      "line_index": 1,
+      "item_no": "O00021",
+      "alternative_item_no": "O00005",
+      "fits": true,
+      "confidence": "HIGH",
+      "rationale": "Restaurant dinner service from a hotel restaurant matches 'Factura de Restaurante' (Restaurant bill); lunch boxes would be a different, packed-meal service."
+    }
+  ],
+  "_meta": {
+    "label": "classify:HSL-90821",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 1.37,
+    "usage": {
+      "input": 2753,
+      "output": 245
+    }
+  }
+}

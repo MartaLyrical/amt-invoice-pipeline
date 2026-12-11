@@ -1,0 +1,15 @@
+{
+  "_comment": "Human-reviewed ground truth used by `python -m amt_encoder evaluate`. One entry per document; 'items' lists the expected item No. per line in order (a single value applies to every line).",
+  "INV-001": {"match": "YES", "items": ["O00004"]},
+  "INV-002": {"match": "NO",  "items": ["O00031"]},
+  "INV-003": {"match": "YES", "items": ["O00028", "O00043"]},
+  "INV-004": {"match": "NO",  "items": ["O00017"]},
+  "INV-005": {"match": "YES", "items": ["O00051"]},
+  "INV-006": {"match": "NO",  "items": ["O00019"]},
+  "INV-007": {"match": "YES", "items": ["O00036"]},
+  "INV-008": {"match": "NO",  "items": ["O00999"]},
+  "INV-009": {"match": "YES", "items": ["O00020", "O00021"]},
+  "INV-010": {"match": "NO",  "items": ["O00063"]},
+  "INV-011": {"match": "NO",  "items": ["O00999"]},
+  "INV-012": {"match": "NO",  "items": ["O00002"]}
+}

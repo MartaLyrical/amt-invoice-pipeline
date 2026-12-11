@@ -1,0 +1,46 @@
+{
+  "assignments": [
+    {
+      "line_index": 0,
+      "item_no": "O00002",
+      "alternative_item_no": "O00999",
+      "fits": true,
+      "confidence": "MEDIUM",
+      "rationale": "Import duty (Imposto Sobre a Importação) is levied through customs by AGT; O00002 Customs is the closest catalog fit, though no dedicated duty item exists in this tab."
+    },
+    {
+      "line_index": 1,
+      "item_no": "O00002",
+      "alternative_item_no": "O00999",
+      "fits": true,
+      "confidence": "MEDIUM",
+      "rationale": "Customs service charge (Taxa de Serviços Aduaneiros) billed by AGT maps to Customs; no separate service-fee item exists in this tab."
+    },
+    {
+      "line_index": 2,
+      "item_no": "O00002",
+      "alternative_item_no": "O00999",
+      "fits": true,
+      "confidence": "MEDIUM",
+      "rationale": "Statistical tax (Taxa Estatística) is a customs levy collected by AGT; O00002 Customs is the nearest catalog fit."
+    },
+    {
+      "line_index": 3,
+      "item_no": "O00002",
+      "alternative_item_no": "O00999",
+      "fits": true,
+      "confidence": "MEDIUM",
+      "rationale": "Import VAT (IVA na Importação) is collected at customs by AGT; O00002 Customs is the nearest catalog fit, though it is a tax rather than a service."
+    }
+  ],
+  "_meta": {
+    "label": "classify:21/08/2026 L 58265",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 1.98,
+    "usage": {
+      "input": 1946,
+      "output": 471
+    }
+  }
+}

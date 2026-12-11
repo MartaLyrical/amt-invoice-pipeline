@@ -1,0 +1,38 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Clínica Sagrada Esperança",
+  "supplier_invoice_no": "FS 2026/1109",
+  "document_date": "2026-10-19",
+  "bill_to": {
+    "name": "Baker Hughes Angola",
+    "address_block": "Baker Hughes Angola\nBase Sonils, Porto de Luanda\nNIF: 5410066554",
+    "nif": "5410066554",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Consulta médica e exames clínicos de tripulante offshore",
+      "quantity": 1,
+      "unit_price": 75000.0,
+      "vat_rate_percent": 0,
+      "amount": 75000.0
+    }
+  ],
+  "subtotal": 75000.0,
+  "tax_total": 0.0,
+  "total": 75000.0,
+  "references": [],
+  "extraction_notes": "Digital PDF invoice (not scanned). The line description wraps across two lines in the source as \"Consulta médica e exames clínicos de tripulante offs\" / \"hore\"; it was joined as \"tripulante offshore\" (the word is split by the line break, not a typo in the source). VAT 0%, tax total 0.00 AOA. Notes field reads: \"Atendimento médico de urgência.\" Supplier address: Av. Murtala Mohamed, Ilha do Cabo, Luanda, NIF 5410078901. Document contains crew medical information (personal-context data for a crew member); handle accordingly.",
+  "_meta": {
+    "label": "extract:INV-006_Clinica.pdf",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 3.06,
+    "usage": {
+      "input": 3492,
+      "output": 703
+    }
+  }
+}

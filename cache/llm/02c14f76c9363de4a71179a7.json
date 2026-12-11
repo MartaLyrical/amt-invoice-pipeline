@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Empresa Portuária de Luanda E.P.",
+  "supplier_invoice_no": "FT 2026/8841",
+  "document_date": "2026-10-15",
+  "bill_to": {
+    "name": "ADVANCED MARITIME TRANSPORTS TRANSITARIOS LDA",
+    "address_block": "ADVANCED MARITIME TRANSPORTS TRANSITARIOS LDA\nLuanda, Angola\nNIF: 5417289012",
+    "nif": "5417289012",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE:"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Taxa de pilotagem e manobra de navio (MV Atlantic Star)",
+      "quantity": 1,
+      "unit_price": 85000.0,
+      "vat_rate_percent": 0,
+      "amount": 85000.0
+    },
+    {
+      "description": "Serviços de mergulho para inspeção de casco subaquática",
+      "quantity": 1,
+      "unit_price": 210000.0,
+      "vat_rate_percent": 0,
+      "amount": 210000.0
+    }
+  ],
+  "subtotal": 295000.0,
+  "tax_total": 0.0,
+  "total": 295000.0,
+  "references": [
+    "MV Atlantic Star"
+  ],
+  "extraction_notes": "Digital PDF invoice (not scanned). Supplier NIF 5401122334 is printed under the supplier address block. Line descriptions wrap mid-word in the source (\"St ar\", \"subaquát ica\"); joined here as \"Atlantic Star\" and \"subaquática\" without the wrap gap. Notes: \"Operação portuária - Cais Comercial.\" Tax shown as 0.00 AOA with 0% VAT on both lines. Vessel name MV Atlantic Star recorded as a reference. Document has no explicit IVA/tax exemption reason printed.",
+  "lines_note": "Descriptions joined from wrapped text.",
+  "_meta": {
+    "label": "extract:INV-003_PortoLuanda.pdf",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 3.26,
+    "usage": {
+      "input": 3556,
+      "output": 856
+    }
+  }
+}

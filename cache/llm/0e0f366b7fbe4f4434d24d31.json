@@ -1,0 +1,30 @@
+{
+  "assignments": [
+    {
+      "line_index": 0,
+      "item_no": "O00028",
+      "alternative_item_no": "O00040",
+      "fits": true,
+      "confidence": "HIGH",
+      "rationale": "Line is a ship pilotage and manoeuvring fee, matching the 'Pilotagem' (Pilot) item; the port authority supplier is consistent with this charge."
+    },
+    {
+      "line_index": 1,
+      "item_no": "O00043",
+      "alternative_item_no": "O00045",
+      "fits": true,
+      "confidence": "HIGH",
+      "rationale": "Underwater hull inspection by divers is a diving service, matching 'Serviços de mergulho' (Diving services)."
+    }
+  ],
+  "_meta": {
+    "label": "classify:FT 2026/8841",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 1.41,
+    "usage": {
+      "input": 2762,
+      "output": 236
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "document_type": "customs_assessment",
+  "supplier_name": "AGT - Administração Geral Tributária",
+  "supplier_invoice_no": "21/08/2026 L 58265",
+  "document_date": "2026-08-21",
+  "bill_to": {
+    "name": "SONAMER PERFURACOES, LDA",
+    "address_block": "Consignee: 5401086024\nSONAMER PERFURACOES, LDA\nCONDOMINIO BELAS BUSINESS PARK, TORRE CUANZA",
+    "nif": "5401086024",
+    "explicit_bill_to": false,
+    "label_found": "Consignee"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Imposto Sobre a Importação",
+      "quantity": null,
+      "unit_price": null,
+      "vat_rate_percent": null,
+      "amount": 426322
+    },
+    {
+      "description": "Taxa de Serviços Aduaneiros",
+      "quantity": null,
+      "unit_price": null,
+      "vat_rate_percent": null,
+      "amount": 8527
+    },
+    {
+      "description": "Taxa Estatística",
+      "quantity": null,
+      "unit_price": null,
+      "vat_rate_percent": null,
+      "amount": 8527
+    },
+    {
+      "description": "IVA na Importação",
+      "quantity": null,
+      "unit_price": null,
+      "vat_rate_percent": null,
+      "amount": 0
+    }
+  ],
+  "subtotal": 443376,
+  "tax_total": null,
+  "total": 443376,
+  "references": [
+    "IM 4 21/08/2026 R 36329",
+    "RUP 60003 26010 27741 27492"
+  ],
+  "extraction_notes": "[hand-transcribed test fixture - not an LLM output] Customs assessment notice; '443.376' read as 443,376 AOA (dot = thousands). Declarant is a named individual (personal data)."
+}

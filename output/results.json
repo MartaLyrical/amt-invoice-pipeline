@@ -1,0 +1,1105 @@
+{
+  "invoices": [
+    {
+      "invoice_id": "INV-001",
+      "source_file": "INV-001_TAAG.pdf",
+      "supplier": "TAAG Linhas Aéreas de Angola E.P.",
+      "supplier_invoice_no": "INV-2026-001",
+      "document_type": "invoice",
+      "document_date": "2026-10-12",
+      "currency": "AOA",
+      "total": 320000.0,
+      "scanned": false,
+      "entity": {
+        "detected": "Advanced Maritime Transports - Transitarios Limitada",
+        "exact_match": true,
+        "target_sheet": "OUTLAYS",
+        "certainty": "HIGH",
+        "nif": "5417289012",
+        "explicit_bill_to": true,
+        "address_block": "BILL TO / CLIENTE:\nAdvanced Maritime Transports - Transitarios Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289012"
+      },
+      "doc_flags": [],
+      "references": [
+        "Ticket #098-4412901"
+      ],
+      "extraction_notes": "Digital (non-scanned) PDF, single page. Supplier NIF 5410000123 is printed in the FROM block, with the supplier address 'Rua da Missão 123, Luanda, Angola'. The description wraps across two lines ('Tic' / 'ket'); it was joined as 'Ticket' in the references and description. Printed note: 'Isento de IVA nos termos do regime aplicável ao transporte aéreo.' (VAT-exempt under the regime applicable to air transport); VAT line is 0% and tax total 0.00 AOA. No payment terms or due date shown. Line description contains 'Crew rotation', which may be relevant for the accountant.",
+      "lines": [
+        {
+          "Invoice_ID": "INV-001",
+          "Billed_Entity_Detected": "Advanced Maritime Transports - Transitarios Limitada",
+          "Exact_Entity_Match": "YES",
+          "Target_Sheet": "OUTLAYS",
+          "Line_Description": "Passagem aérea Luanda - Cabinda (Crew rotation - Ticket #098-4412901)",
+          "Assigned_Item_No": "O00004",
+          "Matched_Catalog_Description": "Bilhete Avião / Air ticket",
+          "Confidence": "HIGH",
+          "Notes_or_Flags": "OK",
+          "Needs_Review": "NO",
+          "Supplier": "TAAG Linhas Aéreas de Angola E.P.",
+          "Supplier_Invoice_No": "INV-2026-001",
+          "Document_Type": "invoice",
+          "Line_No": 1,
+          "Amount": 320000.0,
+          "Currency": "AOA",
+          "Line_VAT_Percent": 0,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "O00056",
+          "Keyword_Prior_Item_No": "O00004",
+          "LLM_Confidence": "HIGH",
+          "Rationale": "Airline supplier (TAAG) invoicing an air passage Luanda-Cabinda ticket; matches 'Bilhete Avião / Air ticket'.",
+          "Source_File": "INV-001_TAAG.pdf"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-002",
+      "source_file": "INV-002_Maersk.pdf",
+      "supplier": "Maersk Line Angola Limitada",
+      "supplier_invoice_no": "AO-9948210",
+      "document_type": "invoice",
+      "document_date": "2026-10-14",
+      "currency": "USD",
+      "total": 1450.0,
+      "scanned": false,
+      "entity": {
+        "detected": "TotalEnergies EP Angola",
+        "exact_match": false,
+        "target_sheet": "OUTLAYSP",
+        "certainty": "HIGH",
+        "nif": "5410004589",
+        "explicit_bill_to": true,
+        "address_block": "TotalEnergies EP Angola\nc/o Advanced Maritime Transports\nTorre Ambiente, Luanda, Angola\nNIF: 5410004589"
+      },
+      "doc_flags": [
+        "ENTITY_CARE_OF: billed to a third party 'c/o' AMT - AMT is only the delivery address, not the billed entity"
+      ],
+      "references": [
+        "MSKU4829104"
+      ],
+      "extraction_notes": "Printed document (not scanned). Supplier NIF 5410098765 (address: Edifício Escom, Rua Kwame Nkrumah, Luanda). Bill-to block is explicitly labelled \"BILL TO / CLIENTE\" and includes a \"c/o Advanced Maritime Transports\" line, copied verbatim. Line amount 1,450.00 equals 12 x 120.83 = 1,449.96; the difference of 0.04 is due to the printed unit price being rounded, so the printed total was kept. VAT 0%. Notes: \"Payable to Maersk Angola USD Account.\" Container number MSKU4829104 is recorded as a reference.",
+      "lines": [
+        {
+          "Invoice_ID": "INV-002",
+          "Billed_Entity_Detected": "TotalEnergies EP Angola",
+          "Exact_Entity_Match": "NO",
+          "Target_Sheet": "OUTLAYSP",
+          "Line_Description": "Demurrage charges - Container MSKU4829104 (12 days @ 120.83 USD/day)",
+          "Assigned_Item_No": "O00031",
+          "Matched_Catalog_Description": "Sobrestadia Contentor / Container demurrage",
+          "Confidence": "HIGH",
+          "Notes_or_Flags": "ENTITY_CARE_OF: billed to a third party 'c/o' AMT - AMT is only the delivery address, not the billed entity",
+          "Needs_Review": "NO",
+          "Supplier": "Maersk Line Angola Limitada",
+          "Supplier_Invoice_No": "AO-9948210",
+          "Document_Type": "invoice",
+          "Line_No": 1,
+          "Amount": 1450.0,
+          "Currency": "USD",
+          "Line_VAT_Percent": 0,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "O00016",
+          "Keyword_Prior_Item_No": "O00031",
+          "LLM_Confidence": "HIGH",
+          "Rationale": "Demurrage is the charge for a container kept beyond free time at the port terminal, which matches 'Sobrestadia Contentor' (container demurrage), not detention.",
+          "Source_File": "INV-002_Maersk.pdf"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-003",
+      "source_file": "INV-003_PortoLuanda.pdf",
+      "supplier": "Empresa Portuária de Luanda E.P.",
+      "supplier_invoice_no": "FT 2026/8841",
+      "document_type": "invoice",
+      "document_date": "2026-10-15",
+      "currency": "AOA",
+      "total": 295000.0,
+      "scanned": false,
+      "entity": {
+        "detected": "ADVANCED MARITIME TRANSPORTS TRANSITARIOS LDA",
+        "exact_match": true,
+        "target_sheet": "OUTLAYS",
+        "certainty": "HIGH",
+        "nif": "5417289012",
+        "explicit_bill_to": true,
+        "address_block": "ADVANCED MARITIME TRANSPORTS TRANSITARIOS LDA\nLuanda, Angola\nNIF: 5417289012"
+      },
+      "doc_flags": [],
+      "references": [
+        "MV Atlantic Star"
+      ],
+      "extraction_notes": "Digital PDF invoice (not scanned). Supplier NIF 5401122334 is printed under the supplier address block. Line descriptions wrap mid-word in the source (\"St ar\", \"subaquát ica\"); joined here as \"Atlantic Star\" and \"subaquática\" without the wrap gap. Notes: \"Operação portuária - Cais Comercial.\" Tax shown as 0.00 AOA with 0% VAT on both lines. Vessel name MV Atlantic Star recorded as a reference. Document has no explicit IVA/tax exemption reason printed.",
+      "lines": [
+        {
+          "Invoice_ID": "INV-003",
+          "Billed_Entity_Detected": "ADVANCED MARITIME TRANSPORTS TRANSITARIOS LDA",
+          "Exact_Entity_Match": "YES",
+          "Target_Sheet": "OUTLAYS",
+          "Line_Description": "Taxa de pilotagem e manobra de navio (MV Atlantic Star)",
+          "Assigned_Item_No": "O00028",
+          "Matched_Catalog_Description": "Pilotagem / Pilot",
+          "Confidence": "HIGH",
+          "Notes_or_Flags": "OK",
+          "Needs_Review": "NO",
+          "Supplier": "Empresa Portuária de Luanda E.P.",
+          "Supplier_Invoice_No": "FT 2026/8841",
+          "Document_Type": "invoice",
+          "Line_No": 1,
+          "Amount": 85000.0,
+          "Currency": "AOA",
+          "Line_VAT_Percent": 0,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "O00040",
+          "Keyword_Prior_Item_No": "O00028",
+          "LLM_Confidence": "HIGH",
+          "Rationale": "Line is a ship pilotage and manoeuvring fee, matching the 'Pilotagem' (Pilot) item; the port authority supplier is consistent with this charge.",
+          "Source_File": "INV-003_PortoLuanda.pdf"
+        },
+        {
+          "Invoice_ID": "INV-003",
+          "Billed_Entity_Detected": "ADVANCED MARITIME TRANSPORTS TRANSITARIOS LDA",
+          "Exact_Entity_Match": "YES",
+          "Target_Sheet": "OUTLAYS",
+          "Line_Description": "Serviços de mergulho para inspeção de casco subaquática",
+          "Assigned_Item_No": "O00043",
+          "Matched_Catalog_Description": "Serviços de mergulho / Diving services",
+          "Confidence": "HIGH",
+          "Notes_or_Flags": "OK",
+          "Needs_Review": "NO",
+          "Supplier": "Empresa Portuária de Luanda E.P.",
+          "Supplier_Invoice_No": "FT 2026/8841",
+          "Document_Type": "invoice",
+          "Line_No": 2,
+          "Amount": 210000.0,
+          "Currency": "AOA",
+          "Line_VAT_Percent": 0,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "O00045",
+          "Keyword_Prior_Item_No": "O00043",
+          "LLM_Confidence": "HIGH",
+          "Rationale": "Underwater hull inspection by divers is a diving service, matching 'Serviços de mergulho' (Diving services).",
+          "Source_File": "INV-003_PortoLuanda.pdf"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-004",
+      "source_file": "INV-004_Alfandega.pdf",
+      "supplier": "Serviços de Escolta & Trânsito Aduaneiro Lda",
+      "supplier_invoice_no": "DU-440912/26",
+      "document_type": "invoice",
+      "document_date": "2026-10-16",
+      "currency": "AOA",
+      "total": 95000.0,
+      "scanned": false,
+      "entity": {
+        "detected": "Chevron Cabinda Gulf Oil Company",
+        "exact_match": false,
+        "target_sheet": "OUTLAYSP",
+        "certainty": "HIGH",
+        "nif": "5410003321",
+        "explicit_bill_to": true,
+        "address_block": "Chevron Cabinda Gulf Oil Company\nMalongo Terminal, Cabinda, Angola\nNIF: 5410003321"
+      },
+      "doc_flags": [],
+      "references": [
+        "Processo Aduaneiro #8832-CBG"
+      ],
+      "extraction_notes": "Clean, digital PDF. The line description wraps across two lines in the source (\"Porto de Lua\" / \"nda\"); joined as \"Porto de Luanda\" since the split is a mid-word line break. Supplier address is printed as \"Av. 4 de Fevereiro, Luanda\" with NIF 5417009988 (no company name in the address block beyond the header). VAT shown as 0%, tax total 0.00 AOA. Amounts use comma thousands separators and are transcribed as 95000.00. Bill-to party is explicitly labelled \"BILL TO / CLIENTE\" and is an oil company (Chevron Cabinda), not an individual.",
+      "lines": [
+        {
+          "Invoice_ID": "INV-004",
+          "Billed_Entity_Detected": "Chevron Cabinda Gulf Oil Company",
+          "Exact_Entity_Match": "NO",
+          "Target_Sheet": "OUTLAYSP",
+          "Line_Description": "Escolta aduaneira de carga em trânsito (Porto de Luanda -> Base Sonils)",
+          "Assigned_Item_No": "O00017",
+          "Matched_Catalog_Description": "Escolta Alfandega / Customs Escort",
+          "Confidence": "HIGH",
+          "Notes_or_Flags": "OK",
+          "Needs_Review": "NO",
+          "Supplier": "Serviços de Escolta & Trânsito Aduaneiro Lda",
+          "Supplier_Invoice_No": "DU-440912/26",
+          "Document_Type": "invoice",
+          "Line_No": 1,
+          "Amount": 95000.0,
+          "Currency": "AOA",
+          "Line_VAT_Percent": 0,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "O00002",
+          "Keyword_Prior_Item_No": "O00017",
+          "LLM_Confidence": "HIGH",
+          "Rationale": "Line describes an escort of cargo in transit under customs control (customs escort), matching 'Escolta Alfandega' directly; supplier is an escort and customs transit company.",
+          "Source_File": "INV-004_Alfandega.pdf"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-005",
+      "source_file": "INV-005_DHL.pdf",
+      "supplier": "DHL Express Angola Limitada",
+      "supplier_invoice_no": "DHL-AO-77319",
+      "document_type": "invoice",
+      "document_date": "2026-10-18",
+      "currency": "AOA",
+      "total": 48000.0,
+      "scanned": false,
+      "entity": {
+        "detected": "Advanced Maritime Transports - Transitarios Limitada",
+        "exact_match": true,
+        "target_sheet": "OUTLAYS",
+        "certainty": "HIGH",
+        "nif": "5417289012",
+        "explicit_bill_to": true,
+        "address_block": "Advanced Maritime Transports - Transitarios Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289012"
+      },
+      "doc_flags": [],
+      "references": [
+        "AWB 994812034"
+      ],
+      "extraction_notes": "Document is a digital PDF (not scanned). The description wraps across two lines (\"Lisb\" / \"oa\"); joined as \"Lisboa\" in the line description. The supplier block shows the NIF 5410045612 and the address \"Aeroporto Internacional 4 de Fevereiro, Luanda\" with no company name printed in the FROM block; supplier_name taken from the header. Bill-to section is explicitly labelled BILL TO / CLIENTE. Tax is 0% on the line, and the tax total is 0.00 AOA. Notes field reads \"Serviço Internacional Express.\"",
+      "lines": [
+        {
+          "Invoice_ID": "INV-005",
+          "Billed_Entity_Detected": "Advanced Maritime Transports - Transitarios Limitada",
+          "Exact_Entity_Match": "YES",
+          "Target_Sheet": "OUTLAYS",
+          "Line_Description": "Envio urgente de documentos originais (BL) para Lisboa - AWB 994812034",
+          "Assigned_Item_No": "O00051",
+          "Matched_Catalog_Description": "Correio Express / Express Courier",
+          "Confidence": "HIGH",
+          "Notes_or_Flags": "OK",
+          "Needs_Review": "NO",
+          "Supplier": "DHL Express Angola Limitada",
+          "Supplier_Invoice_No": "DHL-AO-77319",
+          "Document_Type": "invoice",
+          "Line_No": 1,
+          "Amount": 48000.0,
+          "Currency": "AOA",
+          "Line_VAT_Percent": 0,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "O00024",
+          "Keyword_Prior_Item_No": "O00051",
+          "LLM_Confidence": "HIGH",
+          "Rationale": "DHL Express urgent document shipment (original BL and AWB) is an express courier service, matching Correio Express.",
+          "Source_File": "INV-005_DHL.pdf"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-006",
+      "source_file": "INV-006_Clinica.pdf",
+      "supplier": "Clínica Sagrada Esperança",
+      "supplier_invoice_no": "FS 2026/1109",
+      "document_type": "invoice",
+      "document_date": "2026-10-19",
+      "currency": "AOA",
+      "total": 75000.0,
+      "scanned": false,
+      "entity": {
+        "detected": "Baker Hughes Angola",
+        "exact_match": false,
+        "target_sheet": "OUTLAYSP",
+        "certainty": "HIGH",
+        "nif": "5410066554",
+        "explicit_bill_to": true,
+        "address_block": "Baker Hughes Angola\nBase Sonils, Porto de Luanda\nNIF: 5410066554"
+      },
+      "doc_flags": [],
+      "references": [],
+      "extraction_notes": "Digital PDF invoice (not scanned). The line description wraps across two lines in the source as \"Consulta médica e exames clínicos de tripulante offs\" / \"hore\"; it was joined as \"tripulante offshore\" (the word is split by the line break, not a typo in the source). VAT 0%, tax total 0.00 AOA. Notes field reads: \"Atendimento médico de urgência.\" Supplier address: Av. Murtala Mohamed, Ilha do Cabo, Luanda, NIF 5410078901. Document contains crew medical information (personal-context data for a crew member); handle accordingly.",
+      "lines": [
+        {
+          "Invoice_ID": "INV-006",
+          "Billed_Entity_Detected": "Baker Hughes Angola",
+          "Exact_Entity_Match": "NO",
+          "Target_Sheet": "OUTLAYSP",
+          "Line_Description": "Consulta médica e exames clínicos de tripulante offshore",
+          "Assigned_Item_No": "O00019",
+          "Matched_Catalog_Description": "Factura da Clínica (Assistencia Médica) / Medical fees",
+          "Confidence": "HIGH",
+          "Notes_or_Flags": "OK",
+          "Needs_Review": "NO",
+          "Supplier": "Clínica Sagrada Esperança",
+          "Supplier_Invoice_No": "FS 2026/1109",
+          "Document_Type": "invoice",
+          "Line_No": 1,
+          "Amount": 75000.0,
+          "Currency": "AOA",
+          "Line_VAT_Percent": 0,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "",
+          "Keyword_Prior_Item_No": "O00019",
+          "LLM_Confidence": "HIGH",
+          "Rationale": "Supplier is a clinic billing a medical consultation and clinical exams for a crew member, which matches Medical fees (Factura da Clínica - Assistência Médica).",
+          "Source_File": "INV-006_Clinica.pdf"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-007",
+      "source_file": "INV-007_Sonils.pdf",
+      "supplier": "SONILS - Sonangol Integrated Logistic Services Lda",
+      "supplier_invoice_no": "SNL-2026-5502",
+      "document_type": "invoice",
+      "document_date": "2026-10-20",
+      "currency": "AOA",
+      "total": 467400.0,
+      "scanned": false,
+      "entity": {
+        "detected": "Advanced Maritime Transports - Transitarios Limitada",
+        "exact_match": true,
+        "target_sheet": "OUTLAYS",
+        "certainty": "HIGH",
+        "nif": "5417289012",
+        "explicit_bill_to": true,
+        "address_block": "Advanced Maritime Transports - Transitarios Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289012"
+      },
+      "doc_flags": [],
+      "references": [],
+      "extraction_notes": "Supplier address block reads \"Porto de Luanda, Boavista, Luanda\" with NIF 5410001122 (no supplier name line printed separately beyond the header). The line description wraps across two lines in the source (\"Movime\" / \"ntação pátio\"); joined as \"Movimentação pátio\" with the word split as printed in the PDF. Note the word break \"Movime ntação\" appears to be a line-wrap artifact in the PDF. Notes printed: \"IVA 14% incluído conforme legislação em vigor.\" Document is a digital PDF (not scanned); header text overlaps slightly in rendering but values are legible. Currency stated as AOA in the column headers and totals. Subtotal 410,000.00 + IVA 57,400.00 = 467,400.00 is consistent with 14% rate.",
+      "lines": [
+        {
+          "Invoice_ID": "INV-007",
+          "Billed_Entity_Detected": "Advanced Maritime Transports - Transitarios Limitada",
+          "Exact_Entity_Match": "YES",
+          "Target_Sheet": "OUTLAYS",
+          "Line_Description": "Operações logísticas e serviços base Sonils - Movimentação pátio",
+          "Assigned_Item_No": "O00036",
+          "Matched_Catalog_Description": "Sonils / Sonils",
+          "Confidence": "MEDIUM",
+          "Notes_or_Flags": "CONFLICT: several items plausible (O00007)",
+          "Needs_Review": "YES",
+          "Supplier": "SONILS - Sonangol Integrated Logistic Services Lda",
+          "Supplier_Invoice_No": "SNL-2026-5502",
+          "Document_Type": "invoice",
+          "Line_No": 1,
+          "Amount": 410000.0,
+          "Currency": "AOA",
+          "Line_VAT_Percent": 14,
+          "Catalog_VAT_Group": "IVA 14%",
+          "Alternative_Item_No": "O00007",
+          "Keyword_Prior_Item_No": "O00007",
+          "LLM_Confidence": "MEDIUM",
+          "Rationale": "Supplier is Sonils and the line is a generic Sonils logistics service at 14% VAT, matching the Sonils item; yard movement could alternatively be loading/unloading (O00007), but that is EXO and the line carries 14% VAT.",
+          "Source_File": "INV-007_Sonils.pdf"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-008",
+      "source_file": "INV-008_GarageAuto.pdf",
+      "supplier": "Garage Auto Luanda Lda",
+      "supplier_invoice_no": "FA-2026/304",
+      "document_type": "invoice",
+      "document_date": "2026-10-21",
+      "currency": "AOA",
+      "total": 180000.0,
+      "scanned": false,
+      "entity": {
+        "detected": "Saipem Angola",
+        "exact_match": false,
+        "target_sheet": "OUTLAYSP",
+        "certainty": "HIGH",
+        "nif": "5410088776",
+        "explicit_bill_to": true,
+        "address_block": "Saipem Angola\nRua Marechal Brós Tito, Luanda\nNIF: 5410088776"
+      },
+      "doc_flags": [],
+      "references": [],
+      "extraction_notes": "Digital PDF (not scanned). The line description wraps across two lines in the source with a break inside the word \"ligeira\" (printed as \"viatura l / igeira\"); joined here as \"ligeira\". Supplier address block shows \"Estrada de Catete Km 8, Luanda\" with NIF 5417894321; no supplier name line beyond the header, so the header name is used. Notes: \"Garantia de 3 meses sobre peças substituídas.\" (3-month warranty on replaced parts). VAT 0% with tax total 0.00 AOA as printed. Vehicle registration LD-44-91-GX appears in the description. No Qty/VAT header issues; quantity 1 and unit price taken from the Qty and Unit Price columns.",
+      "lines": [
+        {
+          "Invoice_ID": "INV-008",
+          "Billed_Entity_Detected": "Saipem Angola",
+          "Exact_Entity_Match": "NO",
+          "Target_Sheet": "OUTLAYSP",
+          "Line_Description": "Reparação de alternador e troca de óleo de viatura ligeira (Matrícula LD-44-91-GX)",
+          "Assigned_Item_No": "O00999",
+          "Matched_Catalog_Description": "Despesas faturadas com o nome do cliente / Invoice under the client's name",
+          "Confidence": "MEDIUM",
+          "Notes_or_Flags": "FALLBACK_O00999: no OUTLAYSP item fits the billed service",
+          "Needs_Review": "YES",
+          "Supplier": "Garage Auto Luanda Lda",
+          "Supplier_Invoice_No": "FA-2026/304",
+          "Document_Type": "invoice",
+          "Line_No": 1,
+          "Amount": 180000.0,
+          "Currency": "AOA",
+          "Line_VAT_Percent": 0,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "",
+          "Keyword_Prior_Item_No": "",
+          "LLM_Confidence": "HIGH",
+          "Rationale": "Light vehicle repair (alternator replacement and oil change) by a garage is not a customs, port, or shipping outlay in this tab; no item fits, so route to O00999 invoice under client's name.",
+          "Source_File": "INV-008_GarageAuto.pdf"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-009",
+      "source_file": "INV-009_HotelEpicSana.pdf",
+      "supplier": "Hotel Epic Sana Luanda",
+      "supplier_invoice_no": "HSL-90821",
+      "document_type": "invoice",
+      "document_date": "2026-10-22",
+      "currency": "AOA",
+      "total": 482300.0,
+      "scanned": false,
+      "entity": {
+        "detected": "Advanced Maritime Transports - Transitarios Limitada",
+        "exact_match": true,
+        "target_sheet": "OUTLAYS",
+        "certainty": "HIGH",
+        "nif": "5417289012",
+        "explicit_bill_to": true,
+        "address_block": "Advanced Maritime Transports - Transitarios Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289012"
+      },
+      "doc_flags": [],
+      "references": [],
+      "extraction_notes": "Document is a digital PDF (not scanned). Supplier NIF 5410033445 printed under the FROM / FORNECEDOR block with address Rua da Missão, Luanda, Angola; supplier name is printed in the header. The first line description wraps over two lines and was joined as \"Alojamento 3 noites - Quarto Executivo (Engenheiro visitante)\" (the PDF shows \"Engenheiro v\" / \"isitante\" split across lines). Notes: \"Taxa hoteleira IVA 7% aplicada sobre alojamento.\" Tax total 27,300 equals 7% of 390,000 (the restaurant line is 0% VAT). Contains a guest-related description (visiting engineer), no other personal data printed. No AWB/BL or related invoice references appear.",
+      "lines": [
+        {
+          "Invoice_ID": "INV-009",
+          "Billed_Entity_Detected": "Advanced Maritime Transports - Transitarios Limitada",
+          "Exact_Entity_Match": "YES",
+          "Target_Sheet": "OUTLAYS",
+          "Line_Description": "Alojamento 3 noites - Quarto Executivo (Engenheiro visitante)",
+          "Assigned_Item_No": "O00020",
+          "Matched_Catalog_Description": "Factura de Hotel / Hotel bill",
+          "Confidence": "HIGH",
+          "Notes_or_Flags": "OK",
+          "Needs_Review": "NO",
+          "Supplier": "Hotel Epic Sana Luanda",
+          "Supplier_Invoice_No": "HSL-90821",
+          "Document_Type": "invoice",
+          "Line_No": 1,
+          "Amount": 390000.0,
+          "Currency": "AOA",
+          "Line_VAT_Percent": 7,
+          "Catalog_VAT_Group": "IVA 7%",
+          "Alternative_Item_No": "",
+          "Keyword_Prior_Item_No": "O00020",
+          "LLM_Confidence": "HIGH",
+          "Rationale": "Three nights' accommodation billed by a hotel with VAT 7% matches the 'Factura de Hotel' (Hotel bill) item.",
+          "Source_File": "INV-009_HotelEpicSana.pdf"
+        },
+        {
+          "Invoice_ID": "INV-009",
+          "Billed_Entity_Detected": "Advanced Maritime Transports - Transitarios Limitada",
+          "Exact_Entity_Match": "YES",
+          "Target_Sheet": "OUTLAYS",
+          "Line_Description": "Serviço de restaurante / jantares",
+          "Assigned_Item_No": "O00021",
+          "Matched_Catalog_Description": "Factura de Restaurante / Restaurant bill",
+          "Confidence": "HIGH",
+          "Notes_or_Flags": "OK",
+          "Needs_Review": "NO",
+          "Supplier": "Hotel Epic Sana Luanda",
+          "Supplier_Invoice_No": "HSL-90821",
+          "Document_Type": "invoice",
+          "Line_No": 2,
+          "Amount": 65000.0,
+          "Currency": "AOA",
+          "Line_VAT_Percent": 0,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "O00005",
+          "Keyword_Prior_Item_No": "O00021",
+          "LLM_Confidence": "HIGH",
+          "Rationale": "Restaurant dinner service from a hotel restaurant matches 'Factura de Restaurante' (Restaurant bill); lunch boxes would be a different, packed-meal service.",
+          "Source_File": "INV-009_HotelEpicSana.pdf"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-010",
+      "source_file": "INV-010_TransLogistica.pdf",
+      "supplier": "TransLogística Sul Lda",
+      "supplier_invoice_no": "TL-2026-098",
+      "document_type": "invoice",
+      "document_date": "2026-10-24",
+      "currency": "AOA",
+      "total": 55000.0,
+      "scanned": false,
+      "entity": {
+        "detected": "AMT - Agentes de Navegação Limitada",
+        "exact_match": false,
+        "target_sheet": "OUTLAYSP",
+        "certainty": "HIGH",
+        "nif": "5417289099",
+        "explicit_bill_to": true,
+        "address_block": "AMT - Agentes de Navegação Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289099"
+      },
+      "doc_flags": [
+        "ENTITY_RELATED_COMPANY: billed to a related AMT entity, not 'Transitarios Limitada' - treated as NOT matching (NIF 5417289099)"
+      ],
+      "references": [
+        "BL-99201"
+      ],
+      "extraction_notes": "Scanned/digital PDF invoice, single page. The line description wraps across two lines in the source (\"Conselho Nac / ional de Carregadores\"); joined into one string as printed, with the mid-word break removed. Supplier address block shows \"Rua Comandante Gika, Luanda\" and NIF 5417654321 (no supplier name line printed beside the address; supplier name taken from the header). VAT 0%, tax total 0.00 AOA. Reference to shipment #BL-99201 in Notes/Observações. Bill-to NIF 5417289099 is a company NIF, not personal data.",
+      "lines": [
+        {
+          "Invoice_ID": "INV-010",
+          "Billed_Entity_Detected": "AMT - Agentes de Navegação Limitada",
+          "Exact_Entity_Match": "NO",
+          "Target_Sheet": "OUTLAYSP",
+          "Line_Description": "Emissão e obtenção de certificado CNCA (Conselho Nacional de Carregadores)",
+          "Assigned_Item_No": "O00063",
+          "Matched_Catalog_Description": "Obtenção CNCA",
+          "Confidence": "HIGH",
+          "Notes_or_Flags": "ENTITY_RELATED_COMPANY: billed to a related AMT entity, not 'Transitarios Limitada' - treated as NOT matching (NIF 5417289099)",
+          "Needs_Review": "NO",
+          "Supplier": "TransLogística Sul Lda",
+          "Supplier_Invoice_No": "TL-2026-098",
+          "Document_Type": "invoice",
+          "Line_No": 1,
+          "Amount": 55000.0,
+          "Currency": "AOA",
+          "Line_VAT_Percent": 0,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "O00999",
+          "Keyword_Prior_Item_No": "O00063",
+          "LLM_Confidence": "HIGH",
+          "Rationale": "Line describes issuance and obtaining of the CNCA (Conselho Nacional de Carregadores) certificate, matching item O00063 'Obtenção CNCA' directly.",
+          "Source_File": "INV-010_TransLogistica.pdf"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-011",
+      "source_file": "INV-011_Taag.pdf",
+      "supplier": "TAAG",
+      "supplier_invoice_no": "9807",
+      "document_type": "receipt",
+      "document_date": "2026-08-21",
+      "currency": "AOA",
+      "total": 22557.38,
+      "scanned": true,
+      "entity": {
+        "detected": "SONAMER PERFURACOES",
+        "exact_match": false,
+        "target_sheet": "OUTLAYSP",
+        "certainty": "LOW",
+        "nif": null,
+        "explicit_bill_to": false,
+        "address_block": "SONAMER PERFURACOES\nMASTER RIG VALARIS DS 9 CONTRACT A4\n013089 ESSO EXPLORATION ANGOLA BL\nLUANDA\nANGOLA"
+      },
+      "doc_flags": [
+        "DOC_NOT_INVOICE: payment receipt, not a tax invoice - match to the original invoice before posting to avoid double encoding",
+        "DOC_SCANNED: no text layer - values read by vision model, verify against the image",
+        "ENTITY_AMBIGUOUS: document has no Bill-To/Cliente section; billed party inferred from document (e.g. consignee)"
+      ],
+      "references": [
+        "118-12739893",
+        "DT 058",
+        "6788"
+      ],
+      "extraction_notes": "Payment receipt from TAAG (Táxis Aéreos de Angola), No. 9807, dated 21-Aug-2026, Our Ref 6788. Received From party is SONAMER PERFURACOES; no explicit Bill To section, so explicit_bill_to=false. Amount 22,557.38 AOA paid by cash, stated in words as 'Twenty Two Thousand Five Hundred and Fifty Seven point Three Eight'. No tax shown on the receipt (Tax Amount column blank). Receipt states it was received against invoice number 6788. Quantity 2 is the number of pieces received; no unit price printed. Document is a scan with a TAAG stamp (Tesouraria, Bom Despacho, Icolo e Bengo, D.C.C) and a signature field left blank; stamp shows NIF 5410002830. Operator noted as SAMY. Stamp's date field is blank. Contains a supplier-side NIF from the stamp; the receipt's own tax-number field is not otherwise printed. Account field blank.",
+      "lines": [
+        {
+          "Invoice_ID": "INV-011",
+          "Billed_Entity_Detected": "SONAMER PERFURACOES",
+          "Exact_Entity_Match": "NO",
+          "Target_Sheet": "OUTLAYSP",
+          "Line_Description": "AWB No 118-12739893; Description of Goods O-RING PLATE PROPR; Number of pieces received 2; Flight Number DT 058; Date of Arrival 21-Aug-2026; Payment by Cash, received against invoice number 6788",
+          "Assigned_Item_No": "O00999",
+          "Matched_Catalog_Description": "Despesas faturadas com o nome do cliente / Invoice under the client's name",
+          "Confidence": "LOW",
+          "Notes_or_Flags": "DOC_NOT_INVOICE: payment receipt, not a tax invoice - match to the original invoice before posting to avoid double encoding | DOC_SCANNED: no text layer - values read by vision model, verify against the image | ENTITY_AMBIGUOUS: document has no Bill-To/Cliente section; billed party inferred from document (e.g. consignee) | FALLBACK_O00999: no OUTLAYSP item fits the billed service",
+          "Needs_Review": "YES",
+          "Supplier": "TAAG",
+          "Supplier_Invoice_No": "9807",
+          "Document_Type": "receipt",
+          "Line_No": 1,
+          "Amount": 22557.38,
+          "Currency": "AOA",
+          "Line_VAT_Percent": null,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "",
+          "Keyword_Prior_Item_No": "",
+          "LLM_Confidence": "MEDIUM",
+          "Rationale": "Line is an airway bill receipt for cargo (O-ring plate, 2 pieces, flight DT 058) paid in cash against invoice 6788; no catalog item covers air freight or cargo charges, so it is invoiced under the client's name.",
+          "Source_File": "INV-011_Taag.pdf"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-012",
+      "source_file": "INV-012_AGT.pdf",
+      "supplier": "AGT - Administração Geral Tributária",
+      "supplier_invoice_no": "21/08/2026 L 58265",
+      "document_type": "customs_assessment",
+      "document_date": "2026-08-21",
+      "currency": "",
+      "total": 443.376,
+      "scanned": false,
+      "entity": {
+        "detected": "SONAMER PERFURACOES, LDA",
+        "exact_match": false,
+        "target_sheet": "OUTLAYSP",
+        "certainty": "LOW",
+        "nif": "5401086024",
+        "explicit_bill_to": false,
+        "address_block": "5401086024\nSONAMER PERFURACOES, LDA\nCONDOMINIO BELAS BUSINESS PARK, TORRE CUANZA"
+      },
+      "doc_flags": [
+        "DOC_CUSTOMS_ASSESSMENT: customs/AGT assessment notice, not a supplier invoice",
+        "EXTRACTION_NOT_GROUNDED: line 2 amount 8.527 not found in PDF text; line 3 amount 8.527 not found in PDF text; total 443.376 not found in PDF text",
+        "ENTITY_AMBIGUOUS: document has no Bill-To/Cliente section; billed party inferred from document (e.g. consignee)"
+      ],
+      "references": [
+        "Customs reference: 21/08/2026 R 36329",
+        "Declarant reference: 2026 CDOA03021P04ZW",
+        "Assessment reference: 21/08/2026 L 58265",
+        "RUP: 60003 26010 27741 27492",
+        "Model: IM 4",
+        "Customs office: 3DLAE - Del Ad do Aeroporto Int Luanda Enco",
+        "Declarant code: 03021 (NUNO MARTINS DOS SANTOS, Bairro A Resistencia Casa N°37 Zona A)"
+      ],
+      "extraction_notes": "Scanned AGT Assessment Notice (customs import assessment), single page, printed 21/08/2026 16:15. Document has no explicit Bill To/Cliente/Customer section; the consignee is labelled 'Consignee' and is recorded in bill_to with explicit_bill_to=false. Consignee block reads '5401086024 / SONAMER PERFURACOES, LDA / CONDOMINIO BELAS BUSINESS PARK, TORRE CUANZA'; the first line is the consignee tax number, recorded as nif. Declarant NUNO MARTINS DOS SANTOS is a named individual with a personal address (personal data present). Payment deadline (Prazo limite para pagamento): 04/09/2026. Packages: 2. Currency not printed; amounts are assumed to be AOA but this is not stated on the document. Tax values are printed without thousands separators issue: 426.322 and 8.527 are read as 426322 and 8527 would be an alternative reading, but given the total 443.376 = 426.322 + 8.527 + 8.527 + 0, the values are read as 426.322 (426,322) etc. with decimal-style period as printed; the total is consistent with the period-as-thousands-separator reading (426322 + 8527 + 8527 = 443376). Recorded as 443.376 in JSON form per the printed figures; accountant should confirm the number format. IVA na Importação (02I) shows 0. No subtotal printed. Scan has an empty Office stamp and Signature area (unsigned/unstamped on the copy).",
+      "lines": [
+        {
+          "Invoice_ID": "INV-012",
+          "Billed_Entity_Detected": "SONAMER PERFURACOES, LDA",
+          "Exact_Entity_Match": "NO",
+          "Target_Sheet": "OUTLAYSP",
+          "Line_Description": "Imposto Sobre a Importação (02K)",
+          "Assigned_Item_No": "O00002",
+          "Matched_Catalog_Description": "Alfândegas / Customs",
+          "Confidence": "LOW",
+          "Notes_or_Flags": "DOC_CUSTOMS_ASSESSMENT: customs/AGT assessment notice, not a supplier invoice | EXTRACTION_NOT_GROUNDED: line 2 amount 8.527 not found in PDF text; line 3 amount 8.527 not found in PDF text; total 443.376 not found in PDF text | ENTITY_AMBIGUOUS: document has no Bill-To/Cliente section; billed party inferred from document (e.g. consignee)",
+          "Needs_Review": "YES",
+          "Supplier": "AGT - Administração Geral Tributária",
+          "Supplier_Invoice_No": "21/08/2026 L 58265",
+          "Document_Type": "customs_assessment",
+          "Line_No": 1,
+          "Amount": 426.322,
+          "Currency": "",
+          "Line_VAT_Percent": null,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "O00999",
+          "Keyword_Prior_Item_No": "O00002",
+          "LLM_Confidence": "MEDIUM",
+          "Rationale": "Import duty (Imposto Sobre a Importação) is levied through customs by AGT; O00002 Customs is the closest catalog fit, though no dedicated duty item exists in this tab.",
+          "Source_File": "INV-012_AGT.pdf"
+        },
+        {
+          "Invoice_ID": "INV-012",
+          "Billed_Entity_Detected": "SONAMER PERFURACOES, LDA",
+          "Exact_Entity_Match": "NO",
+          "Target_Sheet": "OUTLAYSP",
+          "Line_Description": "Taxa de Serviços Aduaneiros (05M)",
+          "Assigned_Item_No": "O00002",
+          "Matched_Catalog_Description": "Alfândegas / Customs",
+          "Confidence": "LOW",
+          "Notes_or_Flags": "DOC_CUSTOMS_ASSESSMENT: customs/AGT assessment notice, not a supplier invoice | EXTRACTION_NOT_GROUNDED: line 2 amount 8.527 not found in PDF text; line 3 amount 8.527 not found in PDF text; total 443.376 not found in PDF text | ENTITY_AMBIGUOUS: document has no Bill-To/Cliente section; billed party inferred from document (e.g. consignee)",
+          "Needs_Review": "YES",
+          "Supplier": "AGT - Administração Geral Tributária",
+          "Supplier_Invoice_No": "21/08/2026 L 58265",
+          "Document_Type": "customs_assessment",
+          "Line_No": 2,
+          "Amount": 8.527,
+          "Currency": "",
+          "Line_VAT_Percent": null,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "O00999",
+          "Keyword_Prior_Item_No": "O00002",
+          "LLM_Confidence": "MEDIUM",
+          "Rationale": "Customs service charge (Taxa de Serviços Aduaneiros) billed by AGT maps to Customs; no separate service-fee item exists in this tab.",
+          "Source_File": "INV-012_AGT.pdf"
+        },
+        {
+          "Invoice_ID": "INV-012",
+          "Billed_Entity_Detected": "SONAMER PERFURACOES, LDA",
+          "Exact_Entity_Match": "NO",
+          "Target_Sheet": "OUTLAYSP",
+          "Line_Description": "Taxa Estatistica (03M)",
+          "Assigned_Item_No": "O00002",
+          "Matched_Catalog_Description": "Alfândegas / Customs",
+          "Confidence": "LOW",
+          "Notes_or_Flags": "DOC_CUSTOMS_ASSESSMENT: customs/AGT assessment notice, not a supplier invoice | EXTRACTION_NOT_GROUNDED: line 2 amount 8.527 not found in PDF text; line 3 amount 8.527 not found in PDF text; total 443.376 not found in PDF text | ENTITY_AMBIGUOUS: document has no Bill-To/Cliente section; billed party inferred from document (e.g. consignee)",
+          "Needs_Review": "YES",
+          "Supplier": "AGT - Administração Geral Tributária",
+          "Supplier_Invoice_No": "21/08/2026 L 58265",
+          "Document_Type": "customs_assessment",
+          "Line_No": 3,
+          "Amount": 8.527,
+          "Currency": "",
+          "Line_VAT_Percent": null,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "O00999",
+          "Keyword_Prior_Item_No": "O00002",
+          "LLM_Confidence": "MEDIUM",
+          "Rationale": "Statistical tax (Taxa Estatística) is a customs levy collected by AGT; O00002 Customs is the nearest catalog fit.",
+          "Source_File": "INV-012_AGT.pdf"
+        },
+        {
+          "Invoice_ID": "INV-012",
+          "Billed_Entity_Detected": "SONAMER PERFURACOES, LDA",
+          "Exact_Entity_Match": "NO",
+          "Target_Sheet": "OUTLAYSP",
+          "Line_Description": "IVA na Importação (02I)",
+          "Assigned_Item_No": "O00002",
+          "Matched_Catalog_Description": "Alfândegas / Customs",
+          "Confidence": "LOW",
+          "Notes_or_Flags": "DOC_CUSTOMS_ASSESSMENT: customs/AGT assessment notice, not a supplier invoice | EXTRACTION_NOT_GROUNDED: line 2 amount 8.527 not found in PDF text; line 3 amount 8.527 not found in PDF text; total 443.376 not found in PDF text | ENTITY_AMBIGUOUS: document has no Bill-To/Cliente section; billed party inferred from document (e.g. consignee)",
+          "Needs_Review": "YES",
+          "Supplier": "AGT - Administração Geral Tributária",
+          "Supplier_Invoice_No": "21/08/2026 L 58265",
+          "Document_Type": "customs_assessment",
+          "Line_No": 4,
+          "Amount": 0,
+          "Currency": "",
+          "Line_VAT_Percent": null,
+          "Catalog_VAT_Group": "EXO",
+          "Alternative_Item_No": "O00999",
+          "Keyword_Prior_Item_No": "O00002",
+          "LLM_Confidence": "MEDIUM",
+          "Rationale": "Import VAT (IVA na Importação) is collected at customs by AGT; O00002 Customs is the nearest catalog fit, though it is a tax rather than a service.",
+          "Source_File": "INV-012_AGT.pdf"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "catalog": {
+    "OUTLAYS": [
+      {
+        "no": "O00004",
+        "label": "Bilhete Avião / Air ticket",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00005",
+        "label": "Caixa de alimentação / Lunch boxes",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00007",
+        "label": "Carregamento/Descarregamento / Loading/Unloading",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00011",
+        "label": "Cintagem e Segurança / Lashing/securing",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00012",
+        "label": "Compra de agua / Water purchases",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00013",
+        "label": "Consolidação / Desconsolidação / Stuffing/Unstuffing",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00015",
+        "label": "Despesas / Storage fees",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00018",
+        "label": "Fabrico de caixas de madeira / Manufacture of wooden boxes",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00020",
+        "label": "Factura de Hotel / Hotel bill",
+        "vat": "IVA 7%"
+      },
+      {
+        "no": "O00021",
+        "label": "Factura de Restaurante / Restaurant bill",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00022",
+        "label": "Fumigação / Fumigation",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00023",
+        "label": "Legalização de Documento / Document Legalization",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00024",
+        "label": "Manifesto / Manifest",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00025",
+        "label": "Manifesto de carga / Cargo Manifest-Stamping",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00027",
+        "label": "Pertence / Desconsolidation",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00028",
+        "label": "Pilotagem / Pilot",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00030",
+        "label": "Portagem / Airport Gate pass fee",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00033",
+        "label": "Terminal de Carga / Terminal handling",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00034",
+        "label": "Validação / AWB / BL validation",
+        "vat": "IVA 14%"
+      },
+      {
+        "no": "O00036",
+        "label": "Sonils / Sonils",
+        "vat": "IVA 14%"
+      },
+      {
+        "no": "O00037",
+        "label": "Serviços Migração e Estrangeiros (SME) / Migration and Foreigners Services (SME)",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00038",
+        "label": "Lancha / Speedboat",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00039",
+        "label": "Reboque / Trailer",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00040",
+        "label": "Ancoradouro / Anchorage",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00041",
+        "label": "Estadia cais / Stay pier",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00042",
+        "label": "Aprovisionamento navio / ship supply",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00043",
+        "label": "Serviços de mergulho / Diving services",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00044",
+        "label": "Estiva / Stowage",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00045",
+        "label": "Inspector / Inspector",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00046",
+        "label": "Aluguer equipamento / Equipment rental",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00047",
+        "label": "Eliminação de lixo / Garbage disposal",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00048",
+        "label": "Declaração para mercadorias perigosas / Shipper declaration for dangerous goods",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00049",
+        "label": "Gestor de navio / Ship manager",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00051",
+        "label": "Correio Express / Express Courier",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00052",
+        "label": "Outras Despesas / Other Expenses",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00053",
+        "label": "Autorização Importação/Exportação Petroleo IRDP / Petroleum Import/Export Authorization - IRDP",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00054",
+        "label": "Armazenamento / Storage",
+        "vat": "IVA 14%"
+      },
+      {
+        "no": "O00056",
+        "label": "Bilhete Passagem Terreste / Land Ticket",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00057",
+        "label": "Obtenção Licença / Obtaining Licence",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00058",
+        "label": "Excesso Bagagem / Excess hand Carry",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00059",
+        "label": "Bagagem Mão / Hand carry",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00060",
+        "label": "Bilhete Passagem Maritima / Sea Ppassage Ticket",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00061",
+        "label": "Compra de bens",
+        "vat": "EXO"
+      },
+      {
+        "no": "S00109",
+        "label": "Transporte rodoviario / Road freight",
+        "vat": "IVA 14%"
+      }
+    ],
+    "OUTLAYSP": [
+      {
+        "no": "O00001",
+        "label": "Adiantamento de Valores / Cash advance",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00002",
+        "label": "Alfândegas / Customs",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00003",
+        "label": "Assinatura de Carta de Exoneração / Signature of Exoneration letter",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00006",
+        "label": "Capitania / Harbour Master",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00008",
+        "label": "Carta Convite / Invitation letter",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00009",
+        "label": "Caução Contentor / Container deposit",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00010",
+        "label": "Certificado de desratização / Certificate of desratization",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00014",
+        "label": "Custos Portuários / Port Costs",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00016",
+        "label": "Detençao do contentor / Container detention",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00017",
+        "label": "Escolta Alfandega / Customs Escort",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00019",
+        "label": "Factura da Clínica (Assistencia Médica) / Medical fees",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00026",
+        "label": "Multa / Fine",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00029",
+        "label": "Policia Fiscal / Police Inspection",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00031",
+        "label": "Sobrestadia Contentor / Container demurrage",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00035",
+        "label": "Visto / Visa",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00050",
+        "label": "Prorrogação / Extension",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00055",
+        "label": "Carregamento SIMINCO / Loading SIMINCO",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00062",
+        "label": "Sanidade / Health authority",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00063",
+        "label": "Obtenção CNCA",
+        "vat": "EXO"
+      },
+      {
+        "no": "O00999",
+        "label": "Despesas faturadas com o nome do cliente / Invoice under the client's name",
+        "vat": "EXO"
+      }
+    ]
+  },
+  "meta": {
+    "provider": "claude",
+    "model": "claude-haiku-5-5",
+    "generated_at": "2026-12-11 16:14",
+    "duration_s": 55.9,
+    "target_entity": "Advanced Maritime Transports - Transitarios Limitada",
+    "llm_stats": {
+      "calls": 24,
+      "cache_hits": 0,
+      "input_tokens": 69127,
+      "output_tokens": 12405
+    }
+  }
+}

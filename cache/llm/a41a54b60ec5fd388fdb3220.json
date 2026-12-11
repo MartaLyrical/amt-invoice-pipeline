@@ -1,0 +1,22 @@
+{
+  "assignments": [
+    {
+      "line_index": 0,
+      "item_no": "O00999",
+      "alternative_item_no": null,
+      "fits": false,
+      "confidence": "HIGH",
+      "rationale": "Light vehicle repair (alternator replacement and oil change) by a garage is not a customs, port, or shipping outlay in this tab; no item fits, so route to O00999 invoice under client's name."
+    }
+  ],
+  "_meta": {
+    "label": "classify:FA-2026/304",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 1.01,
+    "usage": {
+      "input": 1889,
+      "output": 150
+    }
+  }
+}

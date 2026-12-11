@@ -1,0 +1,38 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "SONILS - Sonangol Integrated Logistic Services Lda",
+  "supplier_invoice_no": "SNL-2026-5502",
+  "document_date": "2026-10-20",
+  "bill_to": {
+    "name": "Advanced Maritime Transports - Transitarios Limitada",
+    "address_block": "Advanced Maritime Transports - Transitarios Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289012",
+    "nif": "5417289012",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE:"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Operações logísticas e serviços base Sonils - Movimentação pátio",
+      "quantity": 1,
+      "unit_price": 410000.0,
+      "vat_rate_percent": 14,
+      "amount": 410000.0
+    }
+  ],
+  "subtotal": 410000.0,
+  "tax_total": 57400.0,
+  "total": 467400.0,
+  "references": [],
+  "extraction_notes": "Supplier address block reads \"Porto de Luanda, Boavista, Luanda\" with NIF 5410001122 (no supplier name line printed separately beyond the header). The line description wraps across two lines in the source (\"Movime\" / \"ntação pátio\"); joined as \"Movimentação pátio\" with the word split as printed in the PDF. Note the word break \"Movime ntação\" appears to be a line-wrap artifact in the PDF. Notes printed: \"IVA 14% incluído conforme legislação em vigor.\" Document is a digital PDF (not scanned); header text overlaps slightly in rendering but values are legible. Currency stated as AOA in the column headers and totals. Subtotal 410,000.00 + IVA 57,400.00 = 467,400.00 is consistent with 14% rate.",
+  "_meta": {
+    "label": "extract:INV-007_Sonils.pdf",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 3.3,
+    "usage": {
+      "input": 3525,
+      "output": 812
+    }
+  }
+}

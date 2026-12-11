@@ -1,0 +1,22 @@
+{
+  "assignments": [
+    {
+      "line_index": 0,
+      "item_no": "O00019",
+      "alternative_item_no": null,
+      "fits": true,
+      "confidence": "HIGH",
+      "rationale": "Supplier is a clinic billing a medical consultation and clinical exams for a crew member, which matches Medical fees (Factura da Clínica - Assistência Médica)."
+    }
+  ],
+  "_meta": {
+    "label": "classify:FS 2026/1109",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 0.83,
+    "usage": {
+      "input": 1871,
+      "output": 142
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "document_type": "receipt",
+  "supplier_name": "TAAG",
+  "supplier_invoice_no": "9807",
+  "document_date": "2026-08-21",
+  "bill_to": {
+    "name": "SONAMER PERFURACOES",
+    "address_block": "SONAMER PERFURACOES\nMASTER RIG VALARIS DS 9 CONTRACT A4\n013089 ESSO EXPLORATION ANGOLA BL\nLUANDA\nANGOLA",
+    "nif": null,
+    "explicit_bill_to": false,
+    "label_found": null
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "AWB No 118-12739893; Description of Goods O-RING PLATE PROPR; Number of pieces received 2; Flight Number DT 058; Date of Arrival 21-Aug-2026; Payment by Cash, received against invoice number 6788",
+      "quantity": 2,
+      "unit_price": null,
+      "vat_rate_percent": null,
+      "amount": 22557.38
+    }
+  ],
+  "subtotal": 22557.38,
+  "tax_total": null,
+  "total": 22557.38,
+  "references": [
+    "118-12739893",
+    "DT 058",
+    "6788"
+  ],
+  "extraction_notes": "Payment receipt from TAAG (Táxis Aéreos de Angola), No. 9807, dated 21-Aug-2026, Our Ref 6788. Received From party is SONAMER PERFURACOES; no explicit Bill To section, so explicit_bill_to=false. Amount 22,557.38 AOA paid by cash, stated in words as 'Twenty Two Thousand Five Hundred and Fifty Seven point Three Eight'. No tax shown on the receipt (Tax Amount column blank). Receipt states it was received against invoice number 6788. Quantity 2 is the number of pieces received; no unit price printed. Document is a scan with a TAAG stamp (Tesouraria, Bom Despacho, Icolo e Bengo, D.C.C) and a signature field left blank; stamp shows NIF 5410002830. Operator noted as SAMY. Stamp's date field is blank. Contains a supplier-side NIF from the stamp; the receipt's own tax-number field is not otherwise printed. Account field blank.",
+  "_meta": {
+    "label": "extract:INV-011_Taag.pdf",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 3.95,
+    "usage": {
+      "input": 3206,
+      "output": 933
+    }
+  }
+}

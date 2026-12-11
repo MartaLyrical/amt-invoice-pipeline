@@ -1,0 +1,40 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Maersk Line Angola Limitada",
+  "supplier_invoice_no": "AO-9948210",
+  "document_date": "2026-10-14",
+  "bill_to": {
+    "name": "TotalEnergies EP Angola",
+    "address_block": "TotalEnergies EP Angola\nc/o Advanced Maritime Transports\nTorre Ambiente, Luanda, Angola\nNIF: 5410004589",
+    "nif": "5410004589",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE:"
+  },
+  "currency": "USD",
+  "lines": [
+    {
+      "description": "Demurrage charges - Container MSKU4829104 (12 days @ 120.83 USD/day)",
+      "quantity": 12,
+      "unit_price": 120.83,
+      "vat_rate_percent": 0,
+      "amount": 1450.0
+    }
+  ],
+  "subtotal": 1450.0,
+  "tax_total": 0.0,
+  "total": 1450.0,
+  "references": [
+    "MSKU4829104"
+  ],
+  "extraction_notes": "Printed document (not scanned). Supplier NIF 5410098765 (address: Edifício Escom, Rua Kwame Nkrumah, Luanda). Bill-to block is explicitly labelled \"BILL TO / CLIENTE\" and includes a \"c/o Advanced Maritime Transports\" line, copied verbatim. Line amount 1,450.00 equals 12 x 120.83 = 1,449.96; the difference of 0.04 is due to the printed unit price being rounded, so the printed total was kept. VAT 0%. Notes: \"Payable to Maersk Angola USD Account.\" Container number MSKU4829104 is recorded as a reference.",
+  "_meta": {
+    "label": "extract:INV-002_Maersk.pdf",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 2.97,
+    "usage": {
+      "input": 3517,
+      "output": 764
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Clínica Sagrada Esperança",
+  "supplier_invoice_no": "FS 2026/1109",
+  "document_date": "2026-10-19",
+  "bill_to": {
+    "name": "Baker Hughes Angola",
+    "address_block": "Baker Hughes Angola\nBase Sonils, Porto de Luanda\nNIF: 5410066554",
+    "nif": "5410066554",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Consulta médica e exames clínicos de tripulante offshore",
+      "quantity": 1,
+      "unit_price": 75000,
+      "vat_rate_percent": 0,
+      "amount": 75000
+    }
+  ],
+  "subtotal": 75000,
+  "tax_total": 0,
+  "total": 75000,
+  "references": [],
+  "extraction_notes": "[hand-transcribed test fixture - not an LLM output] "
+}

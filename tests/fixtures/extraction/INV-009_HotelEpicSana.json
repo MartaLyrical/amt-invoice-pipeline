@@ -1,0 +1,35 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Hotel Epic Sana Luanda",
+  "supplier_invoice_no": "HSL-90821",
+  "document_date": "2026-10-22",
+  "bill_to": {
+    "name": "Advanced Maritime Transports - Transitarios Limitada",
+    "address_block": "Advanced Maritime Transports - Transitarios Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289012",
+    "nif": "5417289012",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Alojamento 3 noites - Quarto Executivo (Engenheiro visitante)",
+      "quantity": 3,
+      "unit_price": 130000,
+      "vat_rate_percent": 7,
+      "amount": 390000
+    },
+    {
+      "description": "Serviço de restaurante / jantares",
+      "quantity": 1,
+      "unit_price": 65000,
+      "vat_rate_percent": 0,
+      "amount": 65000
+    }
+  ],
+  "subtotal": 455000,
+  "tax_total": 27300,
+  "total": 482300,
+  "references": [],
+  "extraction_notes": "[hand-transcribed test fixture - not an LLM output] "
+}

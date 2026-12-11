@@ -1,0 +1,30 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "TransLogística Sul Lda",
+  "supplier_invoice_no": "TL-2026-098",
+  "document_date": "2026-10-24",
+  "bill_to": {
+    "name": "AMT - Agentes de Navegação Limitada",
+    "address_block": "AMT - Agentes de Navegação Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289099",
+    "nif": "5417289099",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Emissão e obtenção de certificado CNCA (Conselho Nacional de Carregadores)",
+      "quantity": 1,
+      "unit_price": 55000,
+      "vat_rate_percent": 0,
+      "amount": 55000
+    }
+  ],
+  "subtotal": 55000,
+  "tax_total": 0,
+  "total": 55000,
+  "references": [
+    "BL-99201"
+  ],
+  "extraction_notes": "[hand-transcribed test fixture - not an LLM output] "
+}

@@ -1,0 +1,28 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "SONILS - Sonangol Integrated Logistic Services Lda",
+  "supplier_invoice_no": "SNL-2026-5502",
+  "document_date": "2026-10-20",
+  "bill_to": {
+    "name": "Advanced Maritime Transports - Transitarios Limitada",
+    "address_block": "Advanced Maritime Transports - Transitarios Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289012",
+    "nif": "5417289012",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Operações logísticas e serviços base Sonils - Movimentação pátio",
+      "quantity": 1,
+      "unit_price": 410000,
+      "vat_rate_percent": 14,
+      "amount": 410000
+    }
+  ],
+  "subtotal": 410000,
+  "tax_total": 57400,
+  "total": 467400,
+  "references": [],
+  "extraction_notes": "[hand-transcribed test fixture - not an LLM output] "
+}

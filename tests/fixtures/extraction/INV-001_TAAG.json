@@ -1,0 +1,30 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "TAAG Linhas Aéreas de Angola E.P.",
+  "supplier_invoice_no": "INV-2026-001",
+  "document_date": "2026-10-12",
+  "bill_to": {
+    "name": "Advanced Maritime Transports - Transitarios Limitada",
+    "address_block": "Advanced Maritime Transports - Transitarios Limitada\nRua Rainha Ginga 87, Luanda, Angola\nNIF: 5417289012",
+    "nif": "5417289012",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Passagem aérea Luanda - Cabinda (Crew rotation - Ticket #098-4412901)",
+      "quantity": 1,
+      "unit_price": 320000,
+      "vat_rate_percent": 0,
+      "amount": 320000
+    }
+  ],
+  "subtotal": 320000,
+  "tax_total": 0,
+  "total": 320000,
+  "references": [
+    "098-4412901"
+  ],
+  "extraction_notes": "[hand-transcribed test fixture - not an LLM output] "
+}

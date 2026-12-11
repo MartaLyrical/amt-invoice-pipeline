@@ -1,0 +1,22 @@
+{
+  "assignments": [
+    {
+      "line_index": 0,
+      "item_no": "O00004",
+      "alternative_item_no": "O00056",
+      "fits": true,
+      "confidence": "HIGH",
+      "rationale": "Airline supplier (TAAG) invoicing an air passage Luanda-Cabinda ticket; matches 'Bilhete Avião / Air ticket'."
+    }
+  ],
+  "_meta": {
+    "label": "classify:INV-2026-001",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 1.26,
+    "usage": {
+      "input": 2741,
+      "output": 142
+    }
+  }
+}

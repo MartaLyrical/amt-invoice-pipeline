@@ -1,0 +1,22 @@
+{
+  "assignments": [
+    {
+      "line_index": 0,
+      "item_no": "O00017",
+      "alternative_item_no": "O00002",
+      "fits": true,
+      "confidence": "HIGH",
+      "rationale": "Line describes an escort of cargo in transit under customs control (customs escort), matching 'Escolta Alfandega' directly; supplier is an escort and customs transit company."
+    }
+  ],
+  "_meta": {
+    "label": "classify:DU-440912/26",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 0.97,
+    "usage": {
+      "input": 1897,
+      "output": 143
+    }
+  }
+}

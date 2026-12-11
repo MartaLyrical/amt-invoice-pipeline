@@ -1,0 +1,22 @@
+{
+  "assignments": [
+    {
+      "line_index": 0,
+      "item_no": "O00999",
+      "alternative_item_no": null,
+      "fits": false,
+      "confidence": "MEDIUM",
+      "rationale": "Line is an airway bill receipt for cargo (O-ring plate, 2 pieces, flight DT 058) paid in cash against invoice 6788; no catalog item covers air freight or cargo charges, so it is invoiced under the client's name."
+    }
+  ],
+  "_meta": {
+    "label": "classify:9807",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 1.28,
+    "usage": {
+      "input": 1925,
+      "output": 168
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Serviços de Escolta & Trânsito Aduaneiro Lda",
+  "supplier_invoice_no": "DU-440912/26",
+  "document_date": "2026-10-16",
+  "bill_to": {
+    "name": "Chevron Cabinda Gulf Oil Company",
+    "address_block": "Chevron Cabinda Gulf Oil Company\nMalongo Terminal, Cabinda, Angola\nNIF: 5410003321",
+    "nif": "5410003321",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE:"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Escolta aduaneira de carga em trânsito (Porto de Luanda -> Base Sonils)",
+      "quantity": 1,
+      "unit_price": 95000.0,
+      "vat_rate_percent": 0,
+      "amount": 95000.0
+    }
+  ],
+  "subtotal": 95000.0,
+  "tax_total": 0.0,
+  "total": 95000.0,
+  "references": [
+    "Processo Aduaneiro #8832-CBG"
+  ],
+  "extraction_notes": "Clean, digital PDF. The line description wraps across two lines in the source (\"Porto de Lua\" / \"nda\"); joined as \"Porto de Luanda\" since the split is a mid-word line break. Supplier address is printed as \"Av. 4 de Fevereiro, Luanda\" with NIF 5417009988 (no company name in the address block beyond the header). VAT shown as 0%, tax total 0.00 AOA. Amounts use comma thousands separators and are transcribed as 95000.00. Bill-to party is explicitly labelled \"BILL TO / CLIENTE\" and is an oil company (Chevron Cabinda), not an individual.",
+  "_meta": {
+    "label": "extract:INV-004_Alfandega.pdf",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 3.0,
+    "usage": {
+      "input": 3529,
+      "output": 781
+    }
+  }
+}

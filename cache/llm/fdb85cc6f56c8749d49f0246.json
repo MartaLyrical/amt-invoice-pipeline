@@ -1,0 +1,22 @@
+{
+  "assignments": [
+    {
+      "line_index": 0,
+      "item_no": "O00051",
+      "alternative_item_no": "O00024",
+      "fits": true,
+      "confidence": "HIGH",
+      "rationale": "DHL Express urgent document shipment (original BL and AWB) is an express courier service, matching Correio Express."
+    }
+  ],
+  "_meta": {
+    "label": "classify:DHL-AO-77319",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "2026-12-11.1",
+    "latency_s": 0.83,
+    "usage": {
+      "input": 2727,
+      "output": 124
+    }
+  }
+}

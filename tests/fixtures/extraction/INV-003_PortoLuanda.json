@@ -1,0 +1,35 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Empresa Portuária de Luanda E.P.",
+  "supplier_invoice_no": "FT 2026/8841",
+  "document_date": "2026-10-15",
+  "bill_to": {
+    "name": "ADVANCED MARITIME TRANSPORTS TRANSITARIOS LDA",
+    "address_block": "ADVANCED MARITIME TRANSPORTS TRANSITARIOS LDA\nLuanda, Angola\nNIF: 5417289012",
+    "nif": "5417289012",
+    "explicit_bill_to": true,
+    "label_found": "BILL TO / CLIENTE"
+  },
+  "currency": "AOA",
+  "lines": [
+    {
+      "description": "Taxa de pilotagem e manobra de navio (MV Atlantic Star)",
+      "quantity": 1,
+      "unit_price": 85000,
+      "vat_rate_percent": 0,
+      "amount": 85000
+    },
+    {
+      "description": "Serviços de mergulho para inspeção de casco subaquática",
+      "quantity": 1,
+      "unit_price": 210000,
+      "vat_rate_percent": 0,
+      "amount": 210000
+    }
+  ],
+  "subtotal": 295000,
+  "tax_total": 0,
+  "total": 295000,
+  "references": [],
+  "extraction_notes": "[hand-transcribed test fixture - not an LLM output] "
+}

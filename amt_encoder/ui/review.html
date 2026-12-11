@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMT · Invoice Encoding Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#232e5c; --navy-2:#2f3d78; --navy-soft:#e8eaf3; --navy-ink:#1a2347;
+  --bg:#f4f5f8; --surface:#ffffff; --shell:rgba(35,46,92,.04);
+  --ink:#151a2d; --ink-2:#4a5068; --ink-3:#8a8fa3; --line:rgba(35,46,92,.09);
+  --high:#2f7a5b; --high-bg:#e4f1ea; --med:#a8721a; --med-bg:#fbf0db; --low:#b0463f; --low-bg:#f8e3e1;
+  --ease:cubic-bezier(.32,.72,0,1); --spring:cubic-bezier(.16,1,.3,1);
+  --r-xl:28px; --r-lg:20px; --r-md:14px;
+  --shadow:0 24px 48px -28px rgba(35,46,92,.22), 0 2px 6px -2px rgba(35,46,92,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:"Geist",ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;min-height:100dvh;overflow-x:hidden}
+.mono,.code,.assign .no{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;font-feature-settings:"tnum","zero";font-variant-numeric:tabular-nums slashed-zero}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:10px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.aura{position:fixed;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:980px;max-height:980px;pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side,rgba(47,61,120,.10),transparent 70%);animation:drift 24s var(--ease) infinite alternate}
+@keyframes drift{to{transform:translate(-8vw,6vh) scale(1.08)}}
+.wrap{position:relative;z-index:2;max-width:1360px;margin:0 auto;padding:0 32px}
+
+/* ---------- floating island nav ---------- */
+.nav{position:sticky;top:18px;z-index:30;margin:18px auto 0;width:max-content;max-width:calc(100% - 32px);
+  display:flex;align-items:center;gap:18px;padding:8px 8px 8px 18px;border-radius:999px;
+  background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 32px -18px rgba(35,46,92,.35), inset 0 1px 0 rgba(255,255,255,.9)}
+.nav img{height:30px;width:auto;display:block}
+.nav .sep{width:1px;height:20px;background:var(--line)}
+.nav .t{font-size:13px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:6px 6px 6px 16px;font-size:13px;font-weight:500;
+  transition:transform .5s var(--spring),background .4s var(--ease),box-shadow .4s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 20px -10px rgba(35,46,92,.7)}
+.btn-primary:hover{background:var(--navy-2)}
+.btn .ico{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);transition:transform .5s var(--spring)}
+.btn:hover .ico{transform:translate(2px,-1px) scale(1.06)}
+.btn-ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn-ghost .ico{background:var(--navy-soft)}
+svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:end;padding:96px 0 72px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--ink-2)}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--navy);animation:breathe 2.6s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.35}}
+h1{font-size:clamp(34px,4.4vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:600;margin:22px 0 22px;color:var(--navy-ink)}
+h1 em{font-style:normal;color:var(--ink-3);font-weight:400}
+.lede{color:var(--ink-2);max-width:56ch;font-size:16px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:12.5px;color:var(--ink-3)}
+.meta-row b{color:var(--ink-2);font-weight:500}
+
+/* double-bezel */
+.bezel{background:var(--shell);border:1px solid var(--line);border-radius:var(--r-xl);padding:6px}
+.core{background:var(--surface);border-radius:calc(var(--r-xl) - 6px);box-shadow:inset 0 1px 0 rgba(255,255,255,1),var(--shadow);height:100%}
+
+.bento{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:14px}
+.bento .wide{grid-column:1 / -1}
+.kpi{padding:22px 24px}
+.kpi .lab{font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:8px}
+.kpi .val{font-size:44px;letter-spacing:-.04em;font-weight:500;line-height:1.1;margin-top:10px;color:var(--navy-ink)}
+.kpi .sub{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.split{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--navy-soft);margin-top:18px}
+.split span{display:block;height:100%;transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
+.split.on span{transform:scaleX(1)}
+.legend{display:flex;gap:18px;margin-top:12px;font-size:12px;color:var(--ink-2);flex-wrap:wrap}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
+
+/* ---------- pipeline strip ---------- */
+.section-h{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.section-h h2{font-size:22px;letter-spacing:-.02em;font-weight:600;color:var(--navy-ink)}
+.section-h p{color:var(--ink-3);font-size:13.5px;max-width:52ch}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:26px 8px;position:relative}
+.flow .track{position:absolute;left:12%;right:12%;top:47px;height:1px;background:var(--line);overflow:hidden}
+.flow .track::after{content:"";position:absolute;inset:0;width:30%;background:linear-gradient(90deg,transparent,var(--navy),transparent);animation:scan 3.8s var(--ease) infinite}
+@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(380%)}}
+.step{text-align:center;padding:0 14px;position:relative}
+.step .n{width:42px;height:42px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);
+  box-shadow:0 6px 14px -8px rgba(35,46,92,.4);color:var(--navy)}
+.step h3{font-size:14px;font-weight:600;color:var(--ink)}
+.step p{font-size:12.5px;color:var(--ink-3);margin-top:4px;line-height:1.45}
+.tag{display:inline-block;margin-top:10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:99px;font-weight:500}
+.tag.rule{background:var(--navy-soft);color:var(--navy)}
+.tag.ai{background:#efe9dc;color:#7a5a1c}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:72px 0 18px;flex-wrap:wrap}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);position:relative}
+.seg button{position:relative;z-index:1;padding:7px 15px;border-radius:999px;font-size:13px;color:var(--ink-2);transition:color .3s var(--ease);white-space:nowrap}
+.seg button[aria-pressed="true"]{color:#fff}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--navy);transition:transform .55s var(--spring),width .55s var(--spring);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.seg .count{font-size:11px;opacity:.65;margin-left:6px}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-width:280px;color:var(--ink-3)}
+.search input{border:0;outline:0;background:transparent;flex:1;color:var(--ink);font-size:13.5px}
+
+/* ---------- invoice list ---------- */
+.list{display:grid;gap:12px;padding-bottom:120px}
+.inv{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.15fr) minmax(0,1fr) 40px;gap:24px;align-items:center;padding:20px 22px 20px 24px;
+  text-align:left;width:100%;transition:transform .5s var(--spring),box-shadow .5s var(--ease)}
+.inv-shell{border-radius:var(--r-lg);transition:transform .5s var(--spring)}
+.inv-shell .core{border-radius:calc(var(--r-lg) - 6px)}
+.inv-shell:hover{transform:translateY(-2px)}
+.inv-shell:hover .chev{transform:translateX(3px);background:var(--navy);color:#fff}
+.inv-shell:active{transform:scale(.995)}
+.id{font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:8px}
+.sup{font-size:15.5px;font-weight:550;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc-chip{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--ink-2);border:1px solid var(--line)}
+.doc-chip.warn{background:var(--med-bg);color:var(--med);border-color:transparent}
+.ent{min-width:0}
+.ent .who{font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.route{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:500}
+.badge.yes{background:var(--navy);color:#fff}
+.badge.no{background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+.sheet{font-size:11.5px;color:var(--ink-3)}
+.codes{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+.code{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 8px;border-radius:10px;background:var(--bg);font-size:12px;border:1px solid transparent}
+.code .c{width:7px;height:7px;border-radius:50%}
+.c.HIGH{background:var(--high)} .c.MEDIUM{background:var(--med)} .c.LOW{background:var(--low)}
+.code.review{border-color:rgba(176,70,63,.25);background:#fff}
+.code.review .c{animation:breathe 2.2s var(--ease) infinite}
+.chev{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink-2);transition:transform .5s var(--spring),background .3s var(--ease),color .3s var(--ease)}
+.overridden{font-size:10px;color:var(--navy);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--i,0) * 55ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+.empty{padding:64px 24px;text-align:center;color:var(--ink-3)}
+.empty h3{color:var(--ink);font-weight:600;font-size:16px;margin:14px 0 4px}
+.errors{margin:0 0 18px;padding:16px 20px;border-radius:var(--r-md);background:var(--low-bg);color:var(--low);font-size:13px}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(21,26,45,.28);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:12px;right:12px;bottom:12px;z-index:41;width:min(760px,calc(100vw - 24px));border-radius:var(--r-xl);background:var(--shell);padding:6px;
+  transform:translateX(calc(100% + 24px));transition:transform .75s var(--ease);display:flex}
+.drawer.on{transform:none}
+.drawer .core{display:flex;flex-direction:column;overflow:hidden;width:100%;background:var(--surface)}
+.d-head{padding:26px 28px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:start}
+.d-head h2{font-size:24px;letter-spacing:-.025em;font-weight:600;color:var(--navy-ink);margin-top:6px}
+.d-head .sub{font-size:13px;color:var(--ink-3);margin-top:4px}
+.x{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg);flex:none;transition:transform .5s var(--spring)}
+.x:hover{transform:rotate(90deg)}
+.d-body{flex:1;min-height:0;overflow-y:auto;padding:22px 28px 40px;display:flex;flex-direction:column;gap:22px;overscroll-behavior:contain}
+.d-body>*{flex-shrink:0}
+.panel{border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px}
+.panel h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:500;margin-bottom:12px;display:flex;justify-content:space-between}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;font-size:13.5px}
+.kv dt{color:var(--ink-3)} .kv dd{color:var(--ink);overflow-wrap:anywhere}
+pre.block{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--bg);border-radius:12px;padding:12px 14px;white-space:pre-wrap;color:var(--ink-2);margin-top:12px}
+.flags{display:grid;gap:8px}
+.flag{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:12.5px;padding:10px 12px;border-radius:12px;background:var(--bg);color:var(--ink-2)}
+.flag b{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.flag.sev{background:var(--low-bg)} .flag.sev b{color:var(--low)}
+.flag.info{background:var(--navy-soft)}
+.line{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.line-top{padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:16px}
+.line-top .desc{font-size:14.5px;color:var(--ink);font-weight:500}
+.line-top .amt{font-size:13px;color:var(--ink-3);margin-top:4px}
+.conf{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.meter{display:flex;gap:3px}
+.meter span{width:16px;height:5px;border-radius:3px;background:var(--navy-soft);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.drawer.on .meter span{transform:scaleX(1)}
+.meter span:nth-child(2){transition-delay:.12s} .meter span:nth-child(3){transition-delay:.24s}
+.meter.HIGH span{background:var(--high)} .meter.MEDIUM span:nth-child(-n+2){background:var(--med)} .meter.LOW span:first-child{background:var(--low)}
+.pill-conf{font-size:11px;font-weight:600;letter-spacing:.06em;padding:3px 9px;border-radius:99px}
+.pill-conf.HIGH{background:var(--high-bg);color:var(--high)} .pill-conf.MEDIUM{background:var(--med-bg);color:var(--med)} .pill-conf.LOW{background:var(--low-bg);color:var(--low)}
+.assign{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px 20px;background:var(--bg);border-top:1px solid var(--line)}
+.assign .no{font-size:20px;font-weight:500;color:var(--navy-ink);letter-spacing:-.02em}
+.assign .lbl{font-size:13px;color:var(--ink-2)}
+.why{padding:14px 20px;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line)}
+.why .row{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--ink-3)}
+.decide{padding:14px 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.field{display:grid;gap:6px}
+.field label{font-size:12px;color:var(--ink-2);font-weight:500}
+.field select{appearance:none;width:100%;padding:10px 36px 10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%238a8fa3' stroke-width='1.5'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E") no-repeat right 12px center;font-size:13px}
+.field small{font-size:11.5px;color:var(--ink-3)}
+.toggle{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;background:#fff;transition:background .3s var(--ease),color .3s var(--ease)}
+.toggle .box{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--ink-3);display:grid;place-items:center;transition:all .3s var(--ease)}
+.toggle[aria-pressed="true"]{background:var(--high-bg);color:var(--high);border-color:transparent}
+.toggle[aria-pressed="true"] .box{background:var(--high);border-color:var(--high);color:#fff}
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,calc(100% + 48px));opacity:0;background:var(--navy-ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;
+  transition:transform .6s var(--spring),opacity .3s var(--ease);box-shadow:0 18px 40px -16px rgba(21,26,45,.6)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--ink-3);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding:64px 0 48px;gap:36px}
+  .inv{grid-template-columns:1fr 36px;gap:12px}
+  .inv .ent,.inv .codes{grid-column:1}
+  .inv .chev{grid-row:1;grid-column:2}
+  .flow{grid-template-columns:1fr 1fr;row-gap:28px} .flow .track{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px} .nav .t,.nav .sep{display:none}
+  .bento{grid-template-columns:1fr} .kv{grid-template-columns:1fr}
+  .search{min-width:0;width:100%} .seg{overflow-x:auto;max-width:100%}
+  .decide{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .rv{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="aura" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <img src="data:image/png;base64,__LOGO_B64__" alt="AMT - Advanced Maritime Transports">
+  <span class="sep"></span>
+  <span class="t">Invoice Encoding Review</span>
+  <button class="btn btn-primary" id="exportBtn" type="button">Export reviewed CSV
+    <span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span>
+  </button>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="rv" style="--i:0">
+      <span class="eyebrow"><span class="dot"></span>Accounts payable · Business Central</span>
+      <h1 id="headline">Supplier invoices, encoded.</h1>
+      <p class="lede" id="lede"></p>
+      <div class="meta-row" id="metaRow"></div>
+    </div>
+    <div class="bento rv" style="--i:2">
+      <div class="bezel"><div class="core kpi">
+        <div class="lab"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Lines encoded</div>
+        <div class="val mono" data-count="lines">0</div>
+        <div class="sub" id="docsSub"></div>
+      </div></div>
+      <div class="bezel"><div class="core kpi">
+        <div class="lab"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>Needs review</div>
+        <div class="val mono" data-count="review">0</div>
+        <div class="sub" id="reviewSub"></div>
+      </div></div>
+      <div class="bezel wide"><div class="core kpi">
+        <div class="lab">Routing gate · billed to AMT Transitarios Limitada?</div>
+        <div class="split" id="routeSplit"></div>
+        <div class="legend" id="routeLegend"></div>
+        <div class="lab" style="margin-top:22px">Confidence per line</div>
+        <div class="split" id="confSplit"></div>
+        <div class="legend" id="confLegend"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-h rv">
+      <h2>How each line is decided</h2>
+      <p>Deterministic rules own every decision that affects tax. The model reads documents and proposes item codes from a closed list.</p>
+    </div>
+    <div class="bezel rv" style="--i:1"><div class="core flow">
+      <div class="track"></div>
+      <div class="step"><div class="n"><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></div>
+        <h3>Read</h3><p>PDF or scan transcribed to a strict schema, then checked against the text layer</p><span class="tag ai">LLM + check</span></div>
+      <div class="step"><div class="n"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/></svg></div>
+        <h3>Entity gate</h3><p>Name normalised, c/o and sister companies rejected, NIF corroborates</p><span class="tag rule">Rules</span></div>
+      <div class="step"><div class="n"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M4 17h6"/><path d="M14 7l6 5-6 5"/></svg></div>
+        <h3>Route &amp; map</h3><p>OUTLAYS or OUTLAYSP; the model may only pick codes from that tab</p><span class="tag ai">LLM, closed list</span></div>
+      <div class="step"><div class="n"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div>
+        <h3>Score &amp; flag</h3><p>Keyword cross-check, VAT group, arithmetic and document type set confidence</p><span class="tag rule">Rules</span></div>
+    </div></div>
+  </section>
+
+  <div class="toolbar rv">
+    <div class="seg" role="group" aria-label="Filter" id="seg">
+      <span class="pill" id="segPill"></span>
+      <button type="button" data-f="all" aria-pressed="true">All<span class="count mono" data-c="all"></span></button>
+      <button type="button" data-f="review" aria-pressed="false">Needs review<span class="count mono" data-c="review"></span></button>
+      <button type="button" data-f="OUTLAYS" aria-pressed="false">OUTLAYS<span class="count mono" data-c="OUTLAYS"></span></button>
+      <button type="button" data-f="OUTLAYSP" aria-pressed="false">OUTLAYSP<span class="count mono" data-c="OUTLAYSP"></span></button>
+    </div>
+    <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search supplier, entity, item code…" aria-label="Search invoices"></label>
+  </div>
+  <div id="errors"></div>
+  <div class="list" id="list" aria-live="polite"></div>
+
+  <footer>
+    <span id="footMeta"></span>
+    <span>Prototype · overrides are kept in this browser until exported</span>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="core" id="drawerCore"></div></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="results-data" type="application/json">__RESULTS_JSON__</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('results-data').textContent);
+  const INV = DATA.invoices || [];
+  const CAT = DATA.catalog || {};
+  const LINES = INV.flatMap(i => i.lines);
+  const STORE_KEY = 'amt-review-' + (DATA.meta?.generated_at || '');
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { state = {}; }
+  const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} };
+  const key = l => l.Invoice_ID + '#' + l.Line_No;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = (n, cur) => n == null ? '—' : Number(n).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + (cur ? ' ' + cur : '');
+  const finalCode = l => state[key(l)]?.code || l.Assigned_Item_No;
+  const needsReview = l => l.Needs_Review === 'YES' && !state[key(l)]?.ok;
+  const invNeeds = i => i.lines.some(needsReview);
+  const $ = id => document.getElementById(id);
+
+  /* ---------- hero ---------- */
+  const review = LINES.filter(l => l.Needs_Review === 'YES').length;
+  const docs = INV.length;
+  $('headline').innerHTML = `${docs} documents read.<br><em>${review} of ${LINES.length} lines need a human look.</em>`;
+  $('lede').textContent = `Each line is routed by who the invoice is billed to, mapped to an exact Business Central item, and scored. Open any document to see why, change the code, and export the reviewed file.`;
+  const m = DATA.meta || {};
+  $('metaRow').innerHTML = `<span>Model <b class="mono">${esc(m.model)}</b></span><span>Generated <b>${esc(m.generated_at)}</b></span><span>Run time <b class="mono">${esc(m.duration_s)}s</b></span>`;
+  $('docsSub').textContent = `from ${docs} documents`;
+  $('reviewSub').textContent = `${LINES.length - review} lines ready to post`;
+  $('footMeta').textContent = `Target entity: ${m.target_entity || ''}`;
+
+  const own = INV.filter(i => i.entity.target_sheet === 'OUTLAYS').length;
+  const split = (el, legend, parts) => {
+    const tot = parts.reduce((a, p) => a + p.v, 0) || 1;
+    $(el).innerHTML = parts.map(p => `<span style="width:${p.v / tot * 100}%;background:${p.c}"></span>`).join('');
+    $(legend).innerHTML = parts.map(p => `<span><i style="background:${p.c}"></i>${esc(p.l)} <b class="mono">${p.v}</b></span>`).join('');
+  };
+  split('routeSplit', 'routeLegend', [{l: 'YES · OUTLAYS', v: own, c: 'var(--navy)'}, {l: 'NO · OUTLAYSP', v: docs - own, c: '#9aa3c7'}]);
+  const cc = c => LINES.filter(l => l.Confidence === c).length;
+  split('confSplit', 'confLegend', [{l: 'High', v: cc('HIGH'), c: 'var(--high)'}, {l: 'Medium', v: cc('MEDIUM'), c: 'var(--med)'}, {l: 'Low', v: cc('LOW'), c: 'var(--low)'}]);
+
+  const counters = {lines: LINES.length, review};
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const countUp = el => {
+    const target = counters[el.dataset.count]; if (reduce) { el.textContent = target; return; }
+    const t0 = performance.now(), d = 1300;
+    const tick = t => { const p = Math.min(1, (t - t0) / d); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+
+  /* ---------- reveal ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    e.target.querySelectorAll('.split').forEach(s => setTimeout(() => s.classList.add('on'), 250));
+    io.unobserve(e.target);
+  }), {threshold: .12});
+  const observe = root => root.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
+
+  /* ---------- list ---------- */
+  let filter = 'all', query = '';
+  const icons = {
+    chev: '<svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+    doc: '<svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M7 3h7l5 5v13H7z"/></svg>',
+  };
+  const docLabel = t => ({invoice: 'Invoice', receipt: 'Receipt', customs_assessment: 'Customs notice', credit_note: 'Credit note'}[t] || t || 'Document');
+
+  function counts() {
+    const c = {all: INV.length, review: INV.filter(invNeeds).length,
+      OUTLAYS: INV.filter(i => i.entity.target_sheet === 'OUTLAYS').length, OUTLAYSP: INV.filter(i => i.entity.target_sheet === 'OUTLAYSP').length};
+    document.querySelectorAll('[data-c]').forEach(el => el.textContent = c[el.dataset.c]);
+  }
+
+  function render() {
+    const q = query.trim().toLowerCase();
+    const rows = INV.filter(i => {
+      if (filter === 'review' && !invNeeds(i)) return false;
+      if ((filter === 'OUTLAYS' || filter === 'OUTLAYSP') && i.entity.target_sheet !== filter) return false;
+      if (!q) return true;
+      return [i.invoice_id, i.supplier, i.entity.detected, i.supplier_invoice_no, ...i.lines.map(l => finalCode(l) + ' ' + l.Line_Description)].join(' ').toLowerCase().includes(q);
+    });
+    const list = $('list');
+    if (!rows.length) {
+      list.innerHTML = `<div class="bezel"><div class="core empty"><svg class="i" viewBox="0 0 24 24" style="width:28px;height:28px"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>
+        <h3>${filter === 'review' ? 'Nothing left to review' : 'No documents match'}</h3><p>${filter === 'review' ? 'Every flagged line has been confirmed. Export the reviewed CSV.' : 'Try another search term or clear the filter.'}</p></div></div>`;
+      return;
+    }
+    list.innerHTML = rows.map((i, n) => {
+      const yes = i.entity.exact_match;
+      const warn = i.document_type !== 'invoice';
+      const codes = i.lines.map(l => {
+        const ov = state[key(l)]?.code && state[key(l)].code !== l.Assigned_Item_No;
+        return `<span class="code mono ${needsReview(l) ? 'review' : ''}" title="${esc(l.Line_Description)}"><span class="c ${l.Confidence}"></span>${esc(finalCode(l))}${ov ? '*' : ''}</span>`;
+      }).join('');
+      return `<div class="bezel inv-shell rv" style="--i:${Math.min(n, 8)}"><button class="core inv" data-id="${esc(i.invoice_id)}" aria-label="Open ${esc(i.invoice_id)}">
+        <div style="min-width:0"><div class="id mono">${esc(i.invoice_id)} <span class="doc-chip ${warn ? 'warn' : ''}">${docLabel(i.document_type)}</span>${i.scanned ? '<span class="doc-chip warn">Scan</span>' : ''}</div>
+          <div class="sup">${esc(i.supplier)}</div></div>
+        <div class="ent"><div class="who">${esc(i.entity.detected)}</div>
+          <div class="route"><span class="badge ${yes ? 'yes' : 'no'}">${yes ? 'Match' : 'No match'}</span><span class="sheet mono">→ ${esc(i.entity.target_sheet)}</span></div></div>
+        <div class="codes">${codes}</div>
+        <span class="chev">${icons.chev}</span></button></div>`;
+    }).join('');
+    observe(list);
+  }
+
+  /* ---------- segmented control ---------- */
+  const seg = $('seg'), pill = $('segPill');
+  const movePill = btn => { pill.style.width = btn.offsetWidth + 'px'; pill.style.transform = `translateX(${btn.offsetLeft}px)`; };
+  seg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    filter = b.dataset.f; movePill(b); render();
+  });
+  $('q').addEventListener('input', e => { query = e.target.value; render(); });
+
+  /* ---------- drawer ---------- */
+  const SEV = /^(CONFLICT|VAT_MISMATCH|INVALID|EXTRACTION_NOT|MATH|ENTITY_AMBIGUOUS|ENTITY_NIF|ENTITY_NEAR|NO_GOOD_FIT|DOC_NOT|VAGUE|NO_LINES)/;
+  const flagHtml = f => { const [code, ...rest] = f.split(':'); const cls = SEV.test(code) ? 'sev' : /^ENTITY_(CARE|RELATED)/.test(code) ? 'info' : '';
+    return `<div class="flag ${cls}"><b>${esc(code)}</b><span>${esc(rest.join(':').trim())}</span></div>`; };
+  let lastFocus = null;
+
+  function openDrawer(id) {
+    const i = INV.find(x => x.invoice_id === id); if (!i) return;
+    lastFocus = document.activeElement;
+    const e = i.entity;
+    const opts = (CAT[e.target_sheet] || []).map(c => `<option value="${esc(c.no)}">${esc(c.no)} · ${esc(c.label)}</option>`).join('');
+    const lineHtml = i.lines.map(l => {
+      const k = key(l), lineFlags = l.Notes_or_Flags === 'OK' ? [] : l.Notes_or_Flags.split(' | ').filter(f => !i.doc_flags.includes(f));
+      return `<article class="line">
+        <div class="line-top"><div><div class="desc">${esc(l.Line_Description)}</div>
+          <div class="amt mono">Line ${l.Line_No} · ${fmt(l.Amount, l.Currency)}${l.Line_VAT_Percent != null ? ' · VAT ' + l.Line_VAT_Percent + '%' : ''}</div></div>
+          <div class="conf"><span class="pill-conf ${l.Confidence}">${l.Confidence}</span><span class="meter ${l.Confidence}"><span></span><span></span><span></span></span></div></div>
+        <div class="assign"><span class="no mono">${esc(l.Assigned_Item_No)}</span><span class="lbl">${esc(l.Matched_Catalog_Description)}<br><span class="mono" style="font-size:11.5px;color:var(--ink-3)">VAT group ${esc(l.Catalog_VAT_Group)} · ${esc(l.Target_Sheet)}</span></span></div>
+        <div class="why">${esc(l.Rationale || '—')}
+          <div class="row"><span>Model confidence <b class="mono">${esc(l.LLM_Confidence)}</b></span><span>Alternative <b class="mono">${esc(l.Alternative_Item_No || '—')}</b></span><span>Keyword rule <b class="mono">${esc(l.Keyword_Prior_Item_No || '—')}</b></span></div>
+          ${lineFlags.length ? `<div class="flags" style="margin-top:12px">${lineFlags.map(flagHtml).join('')}</div>` : ''}</div>
+        <div class="decide"><div class="field"><label for="sel-${esc(k)}">Final item No.</label>
+            <select id="sel-${esc(k)}" data-k="${esc(k)}">${opts}</select>
+            <small>Only ${esc(e.target_sheet)} codes are allowed for this document.</small></div>
+          <button type="button" class="toggle" data-ok="${esc(k)}" aria-pressed="${!!state[k]?.ok}"><span class="box"><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px;stroke-width:2.2"><path d="M5 12l4 4 10-10"/></svg></span>Reviewed</button></div>
+      </article>`;
+    }).join('');
+    $('drawerCore').innerHTML = `
+      <header class="d-head"><div><div class="id mono">${esc(i.invoice_id)} · ${esc(i.source_file)}</div>
+        <h2 id="dTitle">${esc(i.supplier)}</h2>
+        <div class="sub">${docLabel(i.document_type)} ${esc(i.supplier_invoice_no)} · ${esc(i.document_date || '')} · total <span class="mono">${fmt(i.total, i.currency)}</span></div></div>
+        <button class="x" id="closeD" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <div class="d-body">
+        <section class="panel"><h4><span>Entity gate</span><span class="badge ${e.exact_match ? 'yes' : 'no'}">${e.exact_match ? 'Match → OUTLAYS' : 'No match → OUTLAYSP'}</span></h4>
+          <dl class="kv"><dt>Billed entity</dt><dd>${esc(e.detected)}</dd><dt>NIF</dt><dd class="mono">${esc(e.nif || '—')}</dd>
+          <dt>Bill-To section</dt><dd>${e.explicit_bill_to ? 'Explicit' : 'Not present — inferred'}</dd><dt>Gate certainty</dt><dd><span class="pill-conf ${e.certainty}">${e.certainty}</span></dd></dl>
+          ${e.address_block ? `<pre class="block">${esc(e.address_block)}</pre>` : ''}</section>
+        ${i.doc_flags.length ? `<section class="panel"><h4><span>Document flags</span><span class="mono">${i.doc_flags.length}</span></h4><div class="flags">${i.doc_flags.map(flagHtml).join('')}</div></section>` : ''}
+        ${lineHtml}
+        ${i.extraction_notes ? `<section class="panel"><h4><span>Reader notes</span></h4><p style="font-size:13px;color:var(--ink-2)">${esc(i.extraction_notes)}</p>
+          ${i.references.length ? `<p class="mono" style="font-size:12px;color:var(--ink-3);margin-top:8px">${i.references.map(esc).join(' · ')}</p>` : ''}</section>` : ''}
+      </div>`;
+    i.lines.forEach(l => { const s = $('sel-' + key(l)); if (s) s.value = finalCode(l); });
+    $('scrim').classList.add('on'); $('drawer').classList.add('on');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => $('closeD')?.focus(), 80);
+  }
+  function closeDrawer() {
+    $('scrim').classList.remove('on'); $('drawer').classList.remove('on');
+    document.body.style.overflow = ''; render(); counts(); lastFocus?.focus?.();
+  }
+  $('list').addEventListener('click', e => { const b = e.target.closest('.inv'); if (b) openDrawer(b.dataset.id); });
+  $('scrim').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('drawer').classList.contains('on')) closeDrawer(); });
+  $('drawerCore').addEventListener('click', e => {
+    if (e.target.closest('#closeD')) return closeDrawer();
+    const t = e.target.closest('[data-ok]'); if (!t) return;
+    const k = t.dataset.ok; state[k] = {...state[k], ok: !state[k]?.ok};
+    t.setAttribute('aria-pressed', !!state[k].ok); save();
+    toast(state[k].ok ? 'Line marked as reviewed' : 'Review mark removed');
+  });
+  $('drawerCore').addEventListener('change', e => {
+    const s = e.target.closest('select[data-k]'); if (!s) return;
+    const l = LINES.find(x => key(x) === s.dataset.k);
+    state[s.dataset.k] = {...state[s.dataset.k], code: s.value === l.Assigned_Item_No ? undefined : s.value, ok: true};
+    const t = document.querySelector(`[data-ok="${CSS.escape(s.dataset.k)}"]`); t?.setAttribute('aria-pressed', 'true');
+    save(); toast(s.value === l.Assigned_Item_No ? 'Reverted to the proposed code' : `Override saved: ${s.value}`);
+  });
+
+  /* ---------- export ---------- */
+  const lookup = Object.fromEntries(Object.values(CAT).flat().map(c => [c.no, c.label]));
+  $('exportBtn').addEventListener('click', () => {
+    if (!LINES.length) return toast('Nothing to export yet');
+    const cols = ['Invoice_ID','Billed_Entity_Detected','Exact_Entity_Match','Target_Sheet','Line_Description','Assigned_Item_No','Matched_Catalog_Description','Confidence','Notes_or_Flags','Final_Item_No','Final_Catalog_Description','Reviewer_Override','Reviewed'];
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = LINES.map(l => { const s = state[key(l)] || {}; const fc = finalCode(l);
+      return cols.map(c => q(({Final_Item_No: fc, Final_Catalog_Description: lookup[fc] || '', Reviewer_Override: s.code ? 'YES' : 'NO', Reviewed: s.ok || l.Needs_Review === 'NO' ? 'YES' : 'NO'})[c] ?? l[c])).join(','); });
+    const blob = new Blob(['﻿' + [cols.join(','), ...rows].join('\r\n')], {type: 'text/csv;charset=utf-8'});
+    const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(blob), download: 'encoded_results_reviewed.csv'});
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast(`Exported ${LINES.length} lines`);
+  });
+
+  let tt; function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); }
+
+  if (DATA.errors?.length) $('errors').innerHTML = `<div class="errors"><b>${DATA.errors.length} document(s) could not be processed:</b> ${DATA.errors.map(e => esc(e.file + ' — ' + e.error)).join('; ')}</div>`;
+  counts(); render(); observe(document);
+  requestAnimationFrame(() => movePill(seg.querySelector('[aria-pressed="true"]')));
+  addEventListener('resize', () => movePill(seg.querySelector('[aria-pressed="true"]')));
+})();
+</script>
+</body>
+</html>
